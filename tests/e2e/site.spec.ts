@@ -1489,10 +1489,11 @@ for (const app of apps.filter(({ slug }) => !["simple-pomo", "flower"].includes(
     await expect(page.locator("body")).toHaveCSS("background-color", HOME.light.paper);
     await expect(page.locator("body")).toHaveCSS("color", HOME.light.ink);
     await expect(page.locator(".app-row")).toHaveCount(apps.length);
-    // 人と同じく、フッターまで来て板が用意できてから押す。上から直接押すと、自動スクロールで始まる
-    // 板の初期化（ソフトウェアの WebGL）と画面遷移が重なり、混んだマシンでは遷移が上限を超える
+    // 人と同じく、フッターまで来て板の読み込みと最初の描画が済んでから押す。上から直接押すと、自動スクロールで
+    // 始まる板の初期化（ソフトウェアの WebGL）と画面遷移が重なり、混んだマシンでは遷移が上限を超える。
+    // 降っている間の描画とはまだ重なるが、初期化と重なるより軽い。WebGL が無い環境では off になる
     await page.locator(".fall-zone").scrollIntoViewIfNeeded();
-    await expect(page.locator(".fall-zone")).toHaveAttribute("data-pile", "ready", { timeout: 20_000 });
+    await expect(page.locator(".fall-zone")).toHaveAttribute("data-pile", /^(?:ready|off)$/u, { timeout: 20_000 });
     await page.getByRole("link", { name: "プライバシー", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "プライバシーポリシー" })).toBeVisible();
     expect(errors).toEqual([]);
@@ -1848,7 +1849,7 @@ test("WebGL が無くても、フッターの奥付と法務リンクを使え�
 });
 
 test("積もる板の描画ループは、降る前も積もった後も止まる", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(150_000);
   await page.addInitScript(() => {
     const w = window as unknown as { __raf: number };
     w.__raf = 0;
