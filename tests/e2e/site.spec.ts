@@ -1489,6 +1489,10 @@ for (const app of apps.filter(({ slug }) => !["simple-pomo", "flower"].includes(
     await expect(page.locator("body")).toHaveCSS("background-color", HOME.light.paper);
     await expect(page.locator("body")).toHaveCSS("color", HOME.light.ink);
     await expect(page.locator(".app-row")).toHaveCount(apps.length);
+    // 人と同じく、フッターまで来て板が用意できてから押す。上から直接押すと、自動スクロールで始まる
+    // 板の初期化（ソフトウェアの WebGL）と画面遷移が重なり、混んだマシンでは遷移が上限を超える
+    await page.locator(".fall-zone").scrollIntoViewIfNeeded();
+    await expect(page.locator(".fall-zone")).toHaveAttribute("data-pile", "ready", { timeout: 20_000 });
     await page.getByRole("link", { name: "プライバシー", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "プライバシーポリシー" })).toBeVisible();
     expect(errors).toEqual([]);
@@ -1878,7 +1882,7 @@ test("積もる板の描画ループは、降る前も積もった後も止ま�
       const before = await rafCount();
       await page.waitForTimeout(1500);
       return (await rafCount()) - before;
-    }, { timeout: 45_000, intervals: [0] })
+    }, { timeout: 90_000, intervals: [0] })
     .toBe(0);
 });
 

@@ -75,6 +75,8 @@ test("SimplePomo: motion pauses by keyboard and follows system preference", asyn
   await motion.focus(); await page.keyboard.press("Enter");
   await expect(motion).toHaveAttribute("aria-pressed", "true");
   await expect(hand).toHaveCSS("animation-play-state", "paused");
+  // 一時停止は次のフレームで確定する（Web Animations の pending pause）。確定前の値は 1 フレーム分ずれる
+  await hand.evaluate(async el => { await Promise.all(el.getAnimations().map(animation => animation.ready)); });
   const stopped = await hand.evaluate(el => getComputedStyle(el).getPropertyValue("--sp-sweep"));
   await page.waitForTimeout(150);
   expect(await hand.evaluate(el => getComputedStyle(el).getPropertyValue("--sp-sweep"))).toBe(stopped);
