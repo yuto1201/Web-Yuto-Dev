@@ -37,7 +37,7 @@
 
 ### フッターに積もるアイコンの板
 
-`Footer` は `FallingFooter`（`.fall-zone`）で包む。奥の `canvas.fall-canvas`（`aria-hidden="true"`）に、アプリの `accent` 色の板へ表と裏にアイコン（`/apps/<slug>/<icon>`）を貼ったものが降って積もる。three.js 0.170.0 と cannon-es 0.20.0 は npm から束ね、外のオリジンからは何も読まない（CSP は変えない）。
+`Footer` は `FallingFooter`（`.fall-zone`）で包む。奥の `canvas.fall-canvas`（`aria-hidden="true"`）に、アプリの `accent` 色の板へ表と裏にアイコン（`/apps/<slug>/<icon>`）を貼ったものが降って積もる。three.js 0.187.0 と cannon-es 0.20.0 は npm から束ね、外のオリジンからは何も読まない（CSP は変えない）。
 
 - フッターが近づく（IntersectionObserver、400px 手前）まで読み込まない。トップの最初の HTML からは three のチャンクを参照しない。
 - 状態は React の state から `data-pile="ready" | "off"`、`data-pile-motion="still" | "move"` として出す。DOM へ直接書かない。
