@@ -1805,6 +1805,28 @@ test("積もる板はフッターが近づくまで読まず、外へは通信�
   expect(external).toEqual([]);
 });
 
+test("積もる板を描いても、three の警告とエラーは console に出ない", async ({ page }) => {
+  const messages: string[] = [];
+  page.on("console", (m) => {
+    if ((m.type() === "warning" || m.type() === "error") && m.text().includes("THREE.")) messages.push(m.text());
+  });
+  await page.addInitScript(() => {
+    const w = window as unknown as { __raf: number };
+    w.__raf = 0;
+    const orig = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (cb) => { w.__raf += 1; return orig(cb); };
+  });
+  await page.goto("/apps/");
+  await page.locator(".fall-zone").scrollIntoViewIfNeeded();
+  await expect(page.locator(".fall-zone")).toHaveAttribute("data-pile", "ready", { timeout: 20_000 });
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  // three の警告は最初の描画で出る。降り始めて、描画のループが実際に何度か回るまで待つ
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { __raf: number }).__raf), { timeout: 10_000 })
+    .toBeGreaterThan(10);
+  expect(messages).toEqual([]);
+});
+
 test("WebGL が無くても、フッターの奥付と法務リンクを使える", async ({ page }) => {
   await page.addInitScript(() => {
     HTMLCanvasElement.prototype.getContext = () => null;

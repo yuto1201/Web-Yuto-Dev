@@ -1,5 +1,5 @@
 // フッターに積もるアイコンの板。アプリの色の板に、表と裏へアイコンを貼って降らせる。
-// three.js 0.170.0 と cannon-es 0.20.0（どちらも MIT）。CSP が外の CDN を許さないので npm から束ねる。
+// three.js 0.187.0 と cannon-es 0.20.0（どちらも MIT）。CSP が外の CDN を許さないので npm から束ねる。
 import * as THREE from "three";
 import * as CANNON from "cannon-es";
 import { advanceSettle, MAX_STEP_SECONDS } from "@/lib/pile-settle";
@@ -21,7 +21,8 @@ export function createPile(canvas: HTMLCanvasElement, zone: HTMLElement, items: 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // r182 で PCFShadowMap が柔らかい影になり、PCFSoftShadowMap は非推奨になった（r186 からは削除扱いで、警告を出して PCFShadowMap に置き換わる）
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -35,7 +36,8 @@ export function createPile(canvas: HTMLCanvasElement, zone: HTMLElement, items: 
   const small0 = matchMedia("(max-width: 640px)").matches;
   sun.shadow.mapSize.set(small0 ? 1024 : 2048, small0 ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30 });
-  sun.shadow.radius = 4;
+  // PCFShadowMap はぼかしの幅を使う。1 で 0.170 の PCFSoftShadowMap に近い影になる（4 だと広がって薄くなる）
+  sun.shadow.radius = 1;
   scene.add(sun);
 
   const shadowMat = new THREE.ShadowMaterial({ opacity: 0.18 });
