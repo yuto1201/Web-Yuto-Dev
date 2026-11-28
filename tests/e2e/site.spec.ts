@@ -1820,7 +1820,7 @@ test("積もる板を描いても、three の警告とエラーは console に�
   await page.locator(".fall-zone").scrollIntoViewIfNeeded();
   await expect(page.locator(".fall-zone")).toHaveAttribute("data-pile", "ready", { timeout: 20_000 });
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  // 降り始めて、影つきの描画が実際に何度か回るまで待つ
+  // three の警告は最初の描画で出る。降り始めて、描画のループが実際に何度か回るまで待つ
   await expect
     .poll(() => page.evaluate(() => (window as unknown as { __raf: number }).__raf), { timeout: 10_000 })
     .toBeGreaterThan(10);

@@ -21,7 +21,7 @@ export function createPile(canvas: HTMLCanvasElement, zone: HTMLElement, items: 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
-  // r182 から PCFShadowMap が柔らかい影になり、r187 で PCFSoftShadowMap は削除された
+  // r182 で PCFShadowMap が柔らかい影になり、PCFSoftShadowMap は非推奨になった（r186 からは削除扱いで、警告を出して PCFShadowMap に置き換わる）
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
