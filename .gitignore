@@ -49,3 +49,6 @@ blob-report/
 
 # TypeScript
 *.tsbuildinfo
+
+# Claude のプレビュー機能の手元の設定
+.claude/launch.json
