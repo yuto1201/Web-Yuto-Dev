@@ -2,8 +2,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect } from "@playwright/test";
 
 // NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけで、アプリの一覧には未登録。
+// 顔のアイランドは App-NotchCat が作ったデモ（public/apps/notch-cat/notchcat-demo.js）。
 const WALL = "rgb(230, 234, 240)";
-/** アイランドが開く動きだけ止める。色は実際の値のまま axe に判定させる。 */
+/** ページ側の動きを止める。色は実際の値のまま axe に判定させる。 */
 const FREEZE = "html *, html *::before, html *::after { animation: none !important; transition: none !important; }";
 
 test("NotchCat: the page answers 200 with its own metadata and is not in the app list yet", async ({ request }) => {
@@ -16,16 +17,24 @@ test("NotchCat: the page answers 200 with its own metadata and is not in the app
   expect(list).not.toContain("/apps/notch-cat/");
 });
 
-test("NotchCat: the hero shows the cat, the island example and that downloads are not ready", async ({ page }) => {
+test("NotchCat: the hero runs the island demo, shows the cat and says downloads are not ready", async ({ page, baseURL }) => {
   const errors: string[] = [];
+  const outside: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (request) => {
+    if (!request.url().startsWith(baseURL!) && !request.url().startsWith("data:")) outside.push(request.url());
+  });
   await page.goto("/apps/notch-cat/");
+
+  // App-NotchCat のデモが自分の Shadow DOM に描き、外枠を飾り（aria-hidden）にする。
+  const demo = page.locator(".nc-demo");
+  await expect.poll(() => demo.evaluate((host) => host.shadowRoot?.childElementCount ?? 0)).toBeGreaterThan(0);
+  expect(await demo.evaluate((host) => host.shadowRoot!.querySelector("[aria-hidden='true']") !== null)).toBe(true);
+  await expect(page.locator(".nc-caption")).toHaveText("アプリのアイランドを、架空のセッションで動かしています。拒否や許可を押しても、何も起きません。");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("NotchCatAI エージェントの様子を、画面のてっぺんに。");
   await expect(page.locator(".nc-icon")).toHaveJSProperty("complete", true);
   expect(await page.locator(".nc-icon").evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(512);
-  await expect(page.locator(".nc-island")).toHaveAttribute("aria-hidden", "true");
-  await expect(page.locator(".nc-caption")).toHaveText("アイランドの表示例です。");
   await expect(page.getByRole("list", { name: "対応環境と状態" }).getByRole("listitem")).toHaveText([
     "macOS 12 以降",
     "Windows",
@@ -37,9 +46,11 @@ test("NotchCat: the hero shows the cat, the island example and that downloads ar
   await expect(page.locator("body")).toHaveCSS("background-color", WALL);
 
   await page.addStyleTag({ content: FREEZE });
-  const results = await new AxeBuilder({ page }).analyze();
+  // デモは aria-hidden の飾り。axe は Shadow DOM の中の文字の背景をページの壁紙と取り違えるので、ページ側だけを判定する。
+  const results = await new AxeBuilder({ page }).exclude(".nc-demo").analyze();
   expect(results.violations).toEqual([]);
   expect(errors).toEqual([]);
+  expect(outside).toEqual([]);
 });
 
 test("NotchCat: the page keeps its own light palette when the saved theme is dark", async ({ page }) => {
@@ -53,6 +64,21 @@ for (const width of [320, 393, 768, 1280]) {
   test(`NotchCat: nothing scrolls sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/apps/notch-cat/");
+    const demo = page.locator(".nc-demo");
+    await expect.poll(() => demo.evaluate((host) => host.shadowRoot?.childElementCount ?? 0)).toBeGreaterThan(0);
+    const box = await demo.boundingBox();
+    // デモは入れ物の幅いっぱいで、840px 以上なら高さ 392px、それより狭いと同じ比で縮む。
+    expect(Math.round(box!.height)).toBe(Math.round(Math.min(392, (box!.width * 392) / 840)));
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 }
+
+test("NotchCat: the keyboard never lands inside the demo", async ({ page }) => {
+  await page.goto("/apps/notch-cat/");
+  const demo = page.locator(".nc-demo");
+  await expect.poll(() => demo.evaluate((host) => host.shadowRoot?.childElementCount ?? 0)).toBeGreaterThan(0);
+  for (let step = 0; step < 4; step += 1) {
+    await page.keyboard.press("Tab");
+    expect(await demo.evaluate((host) => host.shadowRoot!.activeElement === null)).toBe(true);
+  }
+});

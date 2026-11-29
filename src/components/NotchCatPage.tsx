@@ -1,16 +1,6 @@
 import Link from "next/link";
+import { NotchCatDemo } from "@/components/NotchCatDemo";
 import "@/styles/notchcat.css";
-
-/**
- * アイランドの表示例。App-NotchCat（0c64908）の日本語の表示（windows/src/core/ja.ts の
- * 「許可待ち」「作業中」「完了」「拒否」「許可」）と状態の色（windows/src/style.css）に合わせた絵で、
- * 実際のアプリの画面ではない。プロジェクト名と数値は架空。
- */
-const SESSIONS = [
-  { project: "api-server", tool: "Claude Code", status: "許可待ち", tone: "waiting" },
-  { project: "web-app", tool: "Codex", status: "作業中", tone: "working" },
-  { project: "docs", tool: "Cursor", status: "完了", tone: "done" },
-] as const;
 
 /** NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけ。アプリの一覧には未登録。 */
 export function NotchCatPage() {
@@ -26,36 +16,10 @@ export function NotchCatPage() {
       <main>
         <section className="nc-hero" aria-labelledby="nc-title">
           <figure className="nc-stage">
-            <div className="nc-island" aria-hidden="true">
-              <div className="nc-island-head">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="nc-island-cat" src="/apps/notch-cat/cat-white.png" alt="" width={96} height={96} />
-                <span className="nc-island-count">セッション 3</span>
-                <span className="nc-notch-gap" />
-                <span className="nc-limits">
-                  <span className="nc-limit">5時間 42%</span>
-                  <span className="nc-limit">1週間 18%</span>
-                </span>
-              </div>
-              <ul className="nc-sessions">
-                {SESSIONS.map((session) => (
-                  <li className="nc-session" data-tone={session.tone} key={session.project}>
-                    <span className="nc-dot" />
-                    <span className="nc-project">{session.project}</span>
-                    <span className="nc-tool">{session.tool}</span>
-                    <span className="nc-status">{session.status}</span>
-                    {session.tone === "waiting" && (
-                      <span className="nc-ask">
-                        <code className="nc-command">npm run test</code>
-                        <span className="nc-choice">拒否</span>
-                        <span className="nc-choice nc-choice-yes">許可</span>
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <figcaption className="nc-caption">アイランドの表示例です。</figcaption>
+            <NotchCatDemo />
+            <figcaption className="nc-caption">
+              アプリのアイランドを、架空のセッションで動かしています。拒否や許可を押しても、何も起きません。
+            </figcaption>
           </figure>
 
           <div className="nc-copy">

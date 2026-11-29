@@ -75,10 +75,10 @@ Issue #92 のユーザー依頼により、法務 3 ページと合わせて紹�
 Issue #168 のユーザー依頼により、アプリの開発と並行して作る。2026-11-29 時点では最初の画面（顔）だけで、アプリの一覧（registry）には登録していない。
 
 - 構成: `src/app/apps/notch-cat/page.tsx`（registry を通らない単独のルート）、`src/components/NotchCatPage.tsx` と `src/styles/notchcat.css`。境界は `.notchcat-site`。共通の枠（`AppFrame`）は registry のアプリを前提にするため使わず、上の帯に `← AppLibrary`（`/apps/`）だけを置く。一覧へ登録するときは `[slug]` のルートへ移し、このルートを消す。
-- 顔: ページの上端を画面の上端に見立て、メニューバーの中央（ノッチの位置）から黒いアイランドが下がる。アイランドはアプリの日本語の表示（「許可待ち」「作業中」「完了」「拒否」「許可」）と状態の色（青・緑・琥珀）に合わせた表示例で、`aria-hidden`。下に「アイランドの表示例です。」と添える。プロジェクト名と数値は架空。幅 760px 以上では一度だけノッチから開く（`prefers-reduced-motion` では動かさない）。759px 以下はアイランドをメニューバーの下に離して置く。
-- 配色: 壁紙 `#e6eaf0`、メニューバー `#f4f6f9`、文字 `#1b1f27` / `#4a5263`、アイランド `#000`。保存した light / dark によらずこの配色と `color-scheme: light` を保つ。
+- 顔: App-NotchCat が作ったデモ（MacBook の画面の上端で、本物のアイランドが架空のセッションで動く）を `src/components/NotchCatDemo.tsx` が描いたあとに読み込み、`.nc-demo` の中に描かせる（`mountNotchDemo(element, { lang: "ja" })`）。デモは Shadow DOM の中に描き、外枠を `aria-hidden` にして、キーボードの止まり先を持たない。拒否・許可は押せるが何も起きない。`prefers-reduced-motion` ではデモ自身が動きを止める。入れ物は幅いっぱいで、840px 以上なら高さ 392px、それより狭いと同じ比で縮む。スクリプトが届く前から同じ高さを取っておく。下に「アプリのアイランドを、架空のセッションで動かしています。拒否や許可を押しても、何も起きません。」と添える。
+- 配色: 壁紙 `#e6eaf0`、メニューバー `#f4f6f9`、文字 `#1b1f27` / `#4a5263`。保存した light / dark によらずこの配色と `color-scheme: light` を保つ。
 - 内容: 方針はユーザーが 2026-11-29 に決めた。顔はアプリアイコンの黒猫、対応は macOS と Windows（macOS 12 以降）、無料、β テスト中（0.9）、ダウンロードは「準備中」。事実は App-NotchCat の main（`0c64908`）と、その担当セッションの回答による。各 AI ツールの開発元と関係がないことをフッターに書く。
-- 素材: `public/apps/notch-cat/icon.png` は App-NotchCat `windows/src-tauri/icons/icon.png`（512px、白地に黒猫）のコピー、`cat-white.png` は同じ場所の `icon-white.png`（透明地に白猫）を 96px に縮めたもの。アプリのリポジトリの `windows/screenshots/` は元になったアプリ（Coucou）のキャラクターが写っているので使わない。
+- 素材: `public/apps/notch-cat/icon.png` は App-NotchCat `windows/src-tauri/icons/icon.png`（512px、白地に黒猫）のコピー。`public/apps/notch-cat/notchcat-demo.js` は App-NotchCat の `windows/demo/dist/notchcat-demo.js`（`npm run build:demo` で作る）をそのままコピーしたもので、ここでは直さない（lint からも外す）。今の版は App-NotchCat の `3f77c04`（ブランチ `homepage-demo`、App-NotchCat PR #1）、sha256 `d4120d6d4500e81cde51f58df3237b74642f897a4330c15dc36bf3fac561e3fa`。ライセンス（NotchCat の MIT、open-bot-avatar の MIT、Lucide の ISC、Simple Icons の CC0）はファイルの先頭のコメントにある。作り直したら、コピーし直して出どころの commit を書き換える。アプリのリポジトリの `windows/screenshots/` は元になったアプリ（Coucou）のキャラクターが写っているので使わない。
 - 対応機種: registry の `platforms` は Windows を持たない。一覧へ登録する前に、スキーマへ Windows を足すか決める。
 
 ## 共通の境界と公開情報
