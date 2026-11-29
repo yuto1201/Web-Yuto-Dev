@@ -17,7 +17,7 @@ test("NotchCat: the page answers 200 with its own metadata and is not in the app
   expect(list).not.toContain("/apps/notch-cat/");
 });
 
-test("NotchCat: the hero runs the island demo, shows the cat and says downloads are not ready", async ({ page, baseURL }) => {
+test("NotchCat: the hero runs the island demo, shows the cat and links the Mac download", async ({ page, baseURL }) => {
   const errors: string[] = [];
   const outside: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -41,7 +41,11 @@ test("NotchCat: the hero runs the island demo, shows the cat and says downloads 
     "無料",
     "β テスト中（0.9）",
   ]);
-  await expect(page.locator(".nc-soon")).toHaveText("ダウンロードは準備中です。");
+  const download = page.getByRole("link", { name: "Mac 版をダウンロード", exact: true });
+  await expect(download).toHaveAttribute("href", "https://github.com/yuto1201/notchcat/releases/latest/download/NotchCat-macOS-universal.dmg");
+  await expect(page.locator(".nc-get-note")).toContainText("Windows 版は近日公開です。");
+  // 「無料で使えるが、すべての権利を留保」なので、オープンソースとは書かない。
+  await expect(page.locator(".notchcat-site")).not.toContainText(/MIT|オープンソース/u);
   const marks = page.getByRole("region", { name: "商標について" });
   await expect(marks).toContainText("Grok とそのロゴは SpaceXSI の");
   await expect(marks).toContainText("これらの企業とは提携しておらず、承認や後援も受けていません。");

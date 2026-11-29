@@ -2,6 +2,9 @@ import Link from "next/link";
 import { NotchCatDemo } from "@/components/NotchCatDemo";
 import "@/styles/notchcat.css";
 
+/** 常に最新の Mac 版（v0.9.0 から。署名と公証つきのユニバーサル版の DMG）を指す。 */
+const MAC_DOWNLOAD = "https://github.com/yuto1201/notchcat/releases/latest/download/NotchCat-macOS-universal.dmg";
+
 /** NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけ。アプリの一覧には未登録。 */
 export function NotchCatPage() {
   return (
@@ -41,7 +44,14 @@ export function NotchCatPage() {
               <li>無料</li>
               <li>β テスト中（0.9）</li>
             </ul>
-            <p className="nc-soon">ダウンロードは準備中です。</p>
+            <div className="nc-get">
+              <a className="nc-download" href={MAC_DOWNLOAD}>
+                Mac 版をダウンロード
+              </a>
+              <p className="nc-get-note">
+                Apple シリコンと Intel の Mac に対応しています。無料で使えます。ソースコードは公開していません。Windows 版は近日公開です。
+              </p>
+            </div>
           </div>
         </section>
       </main>
