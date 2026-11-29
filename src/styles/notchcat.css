@@ -1,0 +1,247 @@
+/* NotchCat: the page top is the top of a screen. A black island hangs from the menu bar the way the app's does
+   (App-NotchCat windows/src/style.css: black island, white ink, blue at work, green done, amber waiting).
+   The page keeps its own light palette in either site theme. All product styles stay inside .notchcat-site. */
+body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
+
+.notchcat-site {
+  --nc-wall: #e6eaf0;
+  --nc-bar: #f4f6f9;
+  --nc-rule: #c6ceda;
+  --nc-ink: #1b1f27;
+  --nc-ink-2: #4a5263;
+  --nc-island: #000;
+  --nc-island-ink: #f5f6f8;
+  --nc-island-dim: #9398a1;
+  --nc-island-card: #141518;
+  --nc-working: #5aa9ff;
+  --nc-done: #4fd69c;
+  --nc-waiting: #ffb547;
+  --nc-gutter: 16px;
+  --nc-measure: 1040px;
+  --nc-island-w: min(640px, calc(100% - var(--nc-gutter) * 2));
+  --nc-notch-w: 200px;
+  --nc-bar-h: 40px;
+  color-scheme: light;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--nc-wall);
+  color: var(--nc-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.notchcat-site *, .notchcat-site *::before, .notchcat-site *::after { box-sizing: border-box; }
+.notchcat-site :where(h1, p, ul, figure) { margin: 0; }
+.notchcat-site :where(ul) { padding: 0; list-style: none; }
+.notchcat-site img { display: block; max-width: 100%; height: auto; }
+.notchcat-site a { color: inherit; }
+.notchcat-site a:focus-visible { outline: 2px solid var(--nc-ink); outline-offset: 3px; border-radius: 6px; }
+.notchcat-site main { flex: 1; }
+
+/* The menu bar. On a wide screen the island hangs from its middle, like the notch. */
+.notchcat-site .nc-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: var(--nc-bar-h);
+  padding: 0 var(--nc-gutter);
+  background: var(--nc-bar);
+  border-bottom: 1px solid var(--nc-rule);
+}
+.notchcat-site .nc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.notchcat-site .nc-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.notchcat-site .nc-hero {
+  width: min(var(--nc-measure), 100%);
+  margin: 0 auto;
+  padding: 0 var(--nc-gutter) 56px;
+}
+
+/* The island */
+.notchcat-site .nc-stage {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 16px 0 48px;
+}
+.notchcat-site .nc-island {
+  width: var(--nc-island-w);
+  padding: 10px 14px 14px;
+  background: var(--nc-island);
+  color: var(--nc-island-ink);
+  border-radius: 26px;
+  font-size: 14px;
+  line-height: 1.5;
+  box-shadow: 0 18px 40px rgb(15 20 30 / 0.22);
+}
+.notchcat-site .nc-island-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 4px 8px;
+  color: var(--nc-island-dim);
+  font-size: 12px;
+}
+.notchcat-site .nc-island-cat { width: 20px; height: 20px; }
+.notchcat-site .nc-island-count { flex: 1; color: var(--nc-island-ink); font-weight: 600; white-space: nowrap; }
+.notchcat-site .nc-notch-gap { flex: none; }
+.notchcat-site .nc-limits { display: flex; flex: 1; justify-content: flex-end; gap: 6px; }
+.notchcat-site .nc-limit {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--nc-island-card);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.notchcat-site .nc-sessions {
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--nc-island-card);
+}
+.notchcat-site .nc-session {
+  display: grid;
+  grid-template-columns: 10px minmax(0, max-content) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 8px 10px;
+  border-radius: 12px;
+}
+.notchcat-site .nc-session[data-tone="waiting"] { background: #1d1f23; }
+.notchcat-site .nc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--nc-tone); }
+.notchcat-site .nc-session[data-tone="working"] { --nc-tone: var(--nc-working); }
+.notchcat-site .nc-session[data-tone="done"] { --nc-tone: var(--nc-done); }
+.notchcat-site .nc-session[data-tone="waiting"] { --nc-tone: var(--nc-waiting); }
+.notchcat-site .nc-project { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.notchcat-site .nc-tool { overflow: hidden; color: var(--nc-island-dim); text-overflow: ellipsis; white-space: nowrap; }
+.notchcat-site .nc-status { color: var(--nc-tone); font-weight: 600; white-space: nowrap; }
+.notchcat-site .nc-ask {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.notchcat-site .nc-command {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--nc-island);
+  color: #d6d9df;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.notchcat-site .nc-choice {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #26282d;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.notchcat-site .nc-choice-yes { background: var(--nc-island-ink); color: #0b0c0e; }
+.notchcat-site .nc-caption { color: var(--nc-ink-2); font-size: 12px; }
+
+/* The words under it */
+.notchcat-site .nc-copy {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 28px;
+  row-gap: 20px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.notchcat-site .nc-icon { grid-row: 1 / span 2; width: 112px; height: 112px; }
+.notchcat-site .nc-title { display: grid; gap: 6px; font-weight: 400; }
+.notchcat-site .nc-wordmark { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.notchcat-site .nc-headline {
+  font-size: clamp(28px, 4.4vw, 44px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+.notchcat-site .nc-phrase { display: inline-block; }
+.notchcat-site .nc-lead {
+  grid-column: 2;
+  max-width: 38em;
+  color: var(--nc-ink-2);
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+.notchcat-site .nc-facts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+.notchcat-site .nc-facts li {
+  padding: 3px 12px;
+  border: 1px solid var(--nc-rule);
+  border-radius: 999px;
+  background: var(--nc-bar);
+  font-size: 14px;
+}
+.notchcat-site .nc-soon { grid-column: 2; font-weight: 600; }
+
+.notchcat-site .nc-footer {
+  padding: 20px var(--nc-gutter) 28px;
+  border-top: 1px solid var(--nc-rule);
+  color: var(--nc-ink-2);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Wide screens: the island hangs from the menu bar like the notch, square on top. */
+@media (min-width: 760px) {
+  .notchcat-site { --nc-gutter: 32px; }
+  .notchcat-site .nc-stage { margin-top: calc(-1 * var(--nc-bar-h) - 1px); }
+  .notchcat-site .nc-island {
+    position: relative;
+    z-index: 3;
+    padding-top: 6px;
+    border-radius: 0 0 30px 30px;
+  }
+  /* The header sits beside the notch, the way the app keeps the camera's width clear. */
+  .notchcat-site .nc-island-head { min-height: calc(var(--nc-bar-h) - 6px); padding-bottom: 6px; }
+  .notchcat-site .nc-notch-gap { flex: 0 1 var(--nc-notch-w); }
+}
+
+/* The one moment of motion: the island opens out of the notch once, the way the app's does when a session calls. */
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .notchcat-site .nc-island {
+    animation: nc-open 900ms cubic-bezier(0.2, 0.9, 0.25, 1) 250ms both;
+  }
+  .notchcat-site .nc-island > * { animation: nc-fade 350ms ease-out 450ms both; }
+}
+@keyframes nc-open {
+  from { clip-path: inset(0 calc(50% - var(--nc-notch-w) / 2) calc(100% - var(--nc-bar-h)) round 0 0 14px 14px); }
+  to { clip-path: inset(0 0 0 0 round 0 0 30px 30px); }
+}
+@keyframes nc-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 559px) {
+  .notchcat-site .nc-copy { grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; }
+  .notchcat-site .nc-icon { grid-row: 1; width: 72px; height: 72px; }
+  .notchcat-site :is(.nc-lead, .nc-facts, .nc-soon) { grid-column: 1 / -1; }
+  .notchcat-site .nc-tool { display: none; }
+  .notchcat-site .nc-session { grid-template-columns: 10px minmax(0, 1fr) auto; }
+  .notchcat-site .nc-session > .nc-status { grid-column: 3; }
+  .notchcat-site .nc-limit + .nc-limit { display: none; }
+}

@@ -70,6 +70,17 @@ Issue #92 のユーザー依頼により、法務 3 ページと合わせて紹�
 - 配色: 雲のような淡い地色 `#f4f7fc`、文字は起動画面の紺 `#18213d`、補助の青 `#1f4e8c`、課金の印は深紅 `#b0123a`。見出しは明朝。保存した light / dark によらず専用配色と `color-scheme: light` を保ち、法務ページへ戻ると保存テーマが適用される。
 - 素材: 実アイコンと図鑑の花の画像（出典は公開記録）。スクリーンショットは公開用のものが無いため置かない。価格は App Store Connect への登録前のため書かない。
 
+## NotchCat の専用ページ（作成中）
+
+Issue #168 のユーザー依頼により、アプリの開発と並行して作る。2026-11-29 時点では最初の画面（顔）だけで、アプリの一覧（registry）には登録していない。
+
+- 構成: `src/app/apps/notch-cat/page.tsx`（registry を通らない単独のルート）、`src/components/NotchCatPage.tsx` と `src/styles/notchcat.css`。境界は `.notchcat-site`。共通の枠（`AppFrame`）は registry のアプリを前提にするため使わず、上の帯に `← AppLibrary`（`/apps/`）だけを置く。一覧へ登録するときは `[slug]` のルートへ移し、このルートを消す。
+- 顔: ページの上端を画面の上端に見立て、メニューバーの中央（ノッチの位置）から黒いアイランドが下がる。アイランドはアプリの日本語の表示（「許可待ち」「作業中」「完了」「拒否」「許可」）と状態の色（青・緑・琥珀）に合わせた表示例で、`aria-hidden`。下に「アイランドの表示例です。」と添える。プロジェクト名と数値は架空。幅 760px 以上では一度だけノッチから開く（`prefers-reduced-motion` では動かさない）。759px 以下はアイランドをメニューバーの下に離して置く。
+- 配色: 壁紙 `#e6eaf0`、メニューバー `#f4f6f9`、文字 `#1b1f27` / `#4a5263`、アイランド `#000`。保存した light / dark によらずこの配色と `color-scheme: light` を保つ。
+- 内容: 方針はユーザーが 2026-11-29 に決めた。顔はアプリアイコンの黒猫、対応は macOS と Windows（macOS 12 以降）、無料、β テスト中（0.9）、ダウンロードは「準備中」。事実は App-NotchCat の main（`0c64908`）と、その担当セッションの回答による。各 AI ツールの開発元と関係がないことをフッターに書く。
+- 素材: `public/apps/notch-cat/icon.png` は App-NotchCat `windows/src-tauri/icons/icon.png`（512px、白地に黒猫）のコピー、`cat-white.png` は同じ場所の `icon-white.png`（透明地に白猫）を 96px に縮めたもの。アプリのリポジトリの `windows/screenshots/` は元になったアプリ（Coucou）のキャラクターが写っているので使わない。
+- 対応機種: registry の `platforms` は Windows を持たない。一覧へ登録する前に、スキーマへ Windows を足すか決める。
+
 ## 共通の境界と公開情報
 
 共通 CSS は `src/styles/app-page.css`、基本トークンは `src/styles/tokens.css`。App Router は遷移後も読み込んだ global CSS を保持するため、共通のアプリ詳細と全アプリの privacy / terms は `.app-shell`、CafLog 詳細は `.caflog-site`、SubLog 詳細は `.sublog-site`、PayCycle 詳細は `.paycycle-site`、Flower 詳細は `.flower-site` で包み、各コンポーネント規則をその配下へスコープする。ブラウザ余白とオーバースクロールの色は `body:has(.app-shell)` / `body:has(.caflog-site)` / `body:has(.sublog-site)` / `body:has(.paycycle-site)` / `body:has(.flower-site)` の条件付き指定に限る。`:root` や無条件の `body`、汎用の `.hero` などへアプリ固有の規則を追加しない。`--app-*` / `--glass-*` の既存名を維持する。掲載画像は正方形アイコン（128px 以上）と縦長スクリーンショットを使用する。
