@@ -47,7 +47,14 @@ export function NotchCatPage() {
       </main>
 
       <footer className="nc-footer">
-        <p>NotchCat は個人で開発しているアプリで、紹介している各 AI ツールの開発元とは関係ありません。</p>
+        {/* 商標の文言は App-NotchCat の a2ab4e2（アプリの「NotchCat について」と NOTICE）にそろえる。 */}
+        <section className="nc-marks" aria-labelledby="nc-marks-title">
+          <h2 id="nc-marks-title">商標について</h2>
+          <p>
+            Claude と Claude Code は Anthropic, PBC の、Codex と OpenAI のロゴは OpenAI の、Cursor とそのロゴは Anysphere, Inc. の、Grok とそのロゴは SpaceXSI の、Gemini と Antigravity は Google LLC の商標です。NotchCat は、どのツールのセッションかを示すためだけに、これらの名称とロゴを使っています。NotchCat は個人が開発した独立したアプリで、これらの企業とは提携しておらず、承認や後援も受けていません。
+          </p>
+        </section>
+        <p className="nc-independent">NotchCat は個人が開発した独立したアプリで、紹介している AI ツールの開発元とは提携していません。</p>
       </footer>
     </div>
   );

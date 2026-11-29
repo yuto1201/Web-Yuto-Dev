@@ -117,12 +117,19 @@ body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
 .notchcat-site .nc-soon { grid-column: 2; font-weight: 600; }
 
 .notchcat-site .nc-footer {
-  padding: 20px var(--nc-gutter) 28px;
+  display: grid;
+  gap: 16px;
+  padding: 24px var(--nc-gutter) 32px;
   border-top: 1px solid var(--nc-rule);
   color: var(--nc-ink-2);
   font-size: 12px;
-  text-align: center;
+  line-height: 1.8;
 }
+.notchcat-site .nc-footer > * { width: min(720px, 100%); margin: 0 auto; }
+.notchcat-site .nc-marks { display: grid; gap: 4px; }
+.notchcat-site .nc-marks h2 { margin: 0; color: var(--nc-ink); font-size: 13px; font-weight: 600; }
+.notchcat-site .nc-marks p { word-break: auto-phrase; text-wrap: pretty; }
+.notchcat-site .nc-independent { text-align: center; }
 
 @media (min-width: 760px) {
   .notchcat-site { --nc-gutter: 32px; }

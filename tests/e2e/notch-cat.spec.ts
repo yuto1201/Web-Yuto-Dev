@@ -42,6 +42,9 @@ test("NotchCat: the hero runs the island demo, shows the cat and says downloads 
     "β テスト中（0.9）",
   ]);
   await expect(page.locator(".nc-soon")).toHaveText("ダウンロードは準備中です。");
+  const marks = page.getByRole("region", { name: "商標について" });
+  await expect(marks).toContainText("Grok とそのロゴは SpaceXSI の");
+  await expect(marks).toContainText("これらの企業とは提携しておらず、承認や後援も受けていません。");
   await expect(page.getByRole("link", { name: "AppLibrary", exact: true })).toHaveAttribute("href", "/apps/");
   await expect(page.locator("body")).toHaveCSS("background-color", WALL);
 
