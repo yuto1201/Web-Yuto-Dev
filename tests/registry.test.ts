@@ -295,10 +295,11 @@ describe("apps registry", () => {
     expect(getApp("does-not-exist")).toBeUndefined();
   });
 
-  it("アプリの色は設計の 6 色で、互いに違う", () => {
+  it("アプリの色は設計の 7 色で、互いに違う", () => {
     const expected: Record<string, string> = {
       sublog: "#1f86f5", caflog: "#ff7da0", "dev-tools": "#2a9d8f",
       "pay-cycle": "#ee3b2f", "simple-pomo": "#fd8b21", flower: "#b0123a",
+      "notch-cat": "#1b1f27",
     };
     expect(Object.fromEntries(apps.map((a) => [a.slug, a.accent.toLowerCase()]))).toEqual(expected);
     expect(new Set(apps.map((a) => a.accent.toLowerCase())).size).toBe(apps.length);

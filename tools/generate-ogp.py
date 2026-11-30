@@ -27,8 +27,9 @@ APPS = [
     ("SubLog", ROOT / "public" / "apps" / "sublog" / "icon.png", "round-rect"),
     ("CafLog", ROOT / "public" / "apps" / "caflog" / "icon.png", "circle"),
     ("Dev-Tools", ROOT / "public" / "apps" / "dev-tools" / "icon.png", "squircle"),
+    ("NotchCat", ROOT / "public" / "apps" / "notch-cat" / "icon.png", "round-lg"),
 ]
-MAX_OGP_APPS = 6
+MAX_OGP_APPS = 7
 CANVAS = (1200, 630)
 PAPER = (255, 248, 241, 255)
 INK2 = (63, 59, 54, 255)
@@ -87,6 +88,7 @@ def icon_layout(count: int) -> list[tuple[int, int, int]]:
         (686, 304, 118),
         (72, 430, 96),
         (540, 470, 88),
+        (330, 300, 100),
     ]
     positions = presets[:count]
     width, height = CANVAS

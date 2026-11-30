@@ -1,20 +1,16 @@
-import Link from "next/link";
+import type { App } from "@/data/schema";
 import { NotchCatDemo } from "@/components/NotchCatDemo";
 import "@/styles/notchcat.css";
 
 /** 常に最新の Mac 版（v0.9.0 から。署名と公証つきのユニバーサル版の DMG）を指す。 */
 const MAC_DOWNLOAD = "https://github.com/yuto1201/Release-NotchCat/releases/latest/download/NotchCat-macOS-universal.dmg";
 
-/** NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけ。アプリの一覧には未登録。 */
-export function NotchCatPage() {
+/** NotchCat のホームページ（Issue #168）。共通の枠（AppFrame）の中に置く。機能は registry から描く。 */
+export function NotchCatPage({ app }: { app: App }) {
   return (
     <div className="notchcat-site" lang="ja">
-      <header className="nc-bar">
-        <Link className="nc-back" href="/apps/">
-          <span aria-hidden="true">←</span>
-          AppLibrary
-        </Link>
-      </header>
+      {/* ノッチが下がるメニューバーの飾り。戻る道は共通の枠の帯が持つ。 */}
+      <div className="nc-bar" aria-hidden="true" />
 
       <main>
         <section className="nc-hero" aria-labelledby="nc-title">
@@ -53,6 +49,19 @@ export function NotchCatPage() {
               </p>
             </div>
           </div>
+        </section>
+
+        <section className="nc-features" aria-labelledby="nc-features-title">
+          <h2 id="nc-features-title">できること</h2>
+          <ul>
+            {app.features.map((feature) => (
+              <li key={feature.title}>
+                <span className="nc-feature-icon" aria-hidden="true">{feature.icon}</span>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
 

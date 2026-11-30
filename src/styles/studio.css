@@ -284,6 +284,12 @@ body:has(.poster) { background: #dceeff; color: #111111; }
 @media (min-width: 641px) and (max-width: 900px) { .poster[data-desk="ready"] .sticker-slot[data-key="flower"] { left: calc(var(--desk-play-left) + var(--desk-play-width) * .26); top: calc(var(--desk-play-top) + 96px); width: 76px; } }
 @media (max-width: 640px) { .poster[data-desk="ready"] .sticker-slot[data-key="flower"] { left: calc(var(--desk-play-left) + 13px); top: calc(var(--desk-play-top) + 106px); width: 64px; } }
 
+/* The tenth sticker mirrors Flower: the open space between the centre and PayCycle on wide desks,
+   and the right column between PayCycle and Dev-Tools on phones. */
+.poster[data-desk="ready"] .sticker-slot[data-key="notch-cat"] { left: calc(var(--desk-play-left) + var(--desk-play-width) * .62); top: calc(var(--desk-play-top) + 112px); right: auto; bottom: auto; width: 88px; }
+@media (min-width: 641px) and (max-width: 900px) { .poster[data-desk="ready"] .sticker-slot[data-key="notch-cat"] { left: calc(var(--desk-play-left) + var(--desk-play-width) * .64); top: calc(var(--desk-play-top) + 96px); width: 76px; } }
+@media (max-width: 640px) { .poster[data-desk="ready"] .sticker-slot[data-key="notch-cat"] { left: calc(var(--desk-play-left) + var(--desk-play-width) - 77px); top: calc(var(--desk-play-top) + 106px); width: 64px; } }
+
 /* フッターに積もるアイコンの板。文字は上、板は canvas の中で下に積もる。 */
 .poster .fall-zone { position: relative; min-height: min(78vh, 680px); overflow: hidden; }
 .poster .fall-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }

@@ -13,8 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "privacy/",
     "terms/",
     ...apps.flatMap((app) => [`apps/${app.slug}/`, `apps/${app.slug}/privacy/`]),
-    // 一覧への登録前のホームページ（Issue #168）
-    "apps/notch-cat/",
     ...apps.filter((app) => termsDocuments[app.slug]).map((app) => `apps/${app.slug}/terms/`),
     ...apps.filter((app) => supportDocuments[app.slug]).map((app) => `apps/${app.slug}/support/`),
   ];

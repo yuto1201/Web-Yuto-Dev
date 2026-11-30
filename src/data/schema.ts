@@ -4,7 +4,7 @@ import { z } from "zod";
  * 掲載対象のプラットフォーム。
  * iOS 限定だった旧 registry.js から拡張し、Xcode 製以外のアプリも扱えるようにする。
  */
-export const PLATFORMS = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS", "Web", "CLI"] as const;
+export const PLATFORMS = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS", "Windows", "Web", "CLI"] as const;
 export const platformSchema = z.enum(PLATFORMS);
 export type Platform = (typeof PLATFORMS)[number];
 

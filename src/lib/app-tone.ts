@@ -9,6 +9,7 @@ export const APP_PAGE_TONE = {
   caflog: { tone: "cafe", wash: "#F5EBDD", ink: "#8B5E3C", darkInk: "#e4c4a4" },
   "dev-tools": { tone: "bench", wash: "#E8EEF2", ink: "#2A657F", darkInk: "#8ec5d8" },
   "pay-cycle": { tone: "cycle", wash: "#F3EDE3", ink: "#B5362C", darkInk: "#ff9a90" },
+  "notch-cat": { tone: "notch", wash: "#E6EAF0", ink: "#1B1F27", darkInk: "#C9D1DE" },
 } as const;
 
 export type AppTone = (typeof APP_PAGE_TONE)[keyof typeof APP_PAGE_TONE]["tone"];

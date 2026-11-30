@@ -2,7 +2,7 @@
 
 AppLibrary は個人開発したアプリの紹介サイト。訪問者が一覧から各アプリの特徴、スクリーンショット、配布先、プライバシーポリシーを確認できる。
 
-- 掲載対象は iOS / iPadOS / macOS / watchOS / visionOS / Web / CLI。
+- 掲載対象は iOS / iPadOS / macOS / watchOS / visionOS / Windows / Web / CLI。
 - アプリ情報は `src/data/registry.ts`、本文は `src/data/privacy/`、画像は `public/apps/` に保持する。
 - 表示設定はテーマと言語のみ。端末の localStorage に保存し、アカウントを作らない。
 - Next.js App Router の静的出力を Cloudflare Pages からドメインルートへ配信する。

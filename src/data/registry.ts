@@ -306,6 +306,25 @@ const entries = [
     price: "無料・一部の花は買い切りのアプリ内課金", version: "1.0（準備中）", screenshots: [],
     appStoreUrl: null, siteUrl: null,
   },
+  {
+    // 事実は App-NotchCat の main（bc8fd02）の README と、その担当セッションによる Mac 版のコードの確認（2026-11-30）による。ダウンロードは専用ページのボタンから（Issue #168）。
+    slug: "notch-cat", name: "NotchCat",
+    tagline: "AI エージェントの様子を、画面のてっぺんに。", stickerNote: "ねこが、みはってる",
+    platforms: ["macOS", "Windows"], status: "beta", releaseDate: "2026-11-30", year: 2026,
+    icon: "icon.png", iconGlyph: "猫", color: "#FFFFFF", accent: "#1b1f27", featured: false,
+    category: "開発ツール",
+    description: "Claude Code・Codex・Cursor・Grok・Gemini のセッションを、画面の上の小さなアイランドにまとめて見せるアプリ。どれが作業中で、どれがあなたの返事を待っているかがひと目で分かります。アカウントもテレメトリーもなく、無料で使えます。現在 β テスト中です。",
+    features: [
+      { icon: "◉", title: "すべてのセッションをひと目で", description: "動いているセッションを 1 つのパネルに、返事待ち・エラー・作業中・完了の順で並べます。プロジェクト、状態、最後のメッセージ、サブエージェントとバックグラウンドのタスクが見えます。Windows では、各セッションの元のウィンドウへ 1 回で戻れます。" },
+      { icon: "✓", title: "アイランドから許可", description: "Claude Code と Codex の許可の依頼と質問に、アイランドから答えられます。編集は実際の差分で確かめられます。あなたが押さない限り、何も許可しません。" },
+      { icon: "◎", title: "5 つのツールに対応", description: "Codex・Cursor・Grok・Antigravity（Gemini）のセッションも、Claude Code と並べてそれぞれの印で示します。許可と拒否まで扱えるのは Claude Code と Codex で、ほかは状態の表示です。" },
+      { icon: "◔", title: "使用上限", description: "Claude の 5 時間と週の上限を、Claude Code 自身のステータスラインからネットワークを使わずにアイランドの上に出し、上限が近づくと知らせます。Codex と Cursor の上限も、オンにすれば表示します。" },
+      { icon: "☺", title: "セッションごとの小さな姿", description: "セッションごとの小さな姿が状態をまといます。作業中は考え、返事を待つときはこちらを見て、終わると喜びます。" },
+      { icon: "⌄", title: "じゃまをしない", description: "アイランドはひとりでに畳みます。パネルを開く、返事待ちのセッションへ移るといった操作はキーボードでもでき、キーは変えられます。Windows では、全画面のアプリの上では隠れます。" },
+    ],
+    price: "無料", version: "0.9（β）", screenshots: [],
+    appStoreUrl: null, siteUrl: null,
+  },
 ] satisfies unknown[];
 
 /** ビルド時に検証する。スキーマ違反があれば build が失敗する。 */

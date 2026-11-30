@@ -9,6 +9,7 @@ import { SubLogPage } from "@/components/SubLogPage";
 import { SimplePomoPage } from "@/components/SimplePomoPage";
 import { PayCyclePage } from "@/components/PayCyclePage";
 import { FlowerPage } from "@/components/FlowerPage";
+import { NotchCatPage } from "@/components/NotchCatPage";
 import { SpecimenSticker } from "@/components/SpecimenSticker";
 import { appTone } from "@/lib/app-tone";
 import { statusLabel } from "@/lib/labels";
@@ -46,7 +47,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
   if (!app) notFound();
 
   // 明るい専用配色のページは、保存した dark でも枠を light の値のままにする。
-  const light = ["caflog", "sublog", "pay-cycle", "flower"].includes(app.slug);
+  const light = ["caflog", "sublog", "pay-cycle", "flower", "notch-cat"].includes(app.slug);
   const framed = (body: ReactNode) => <AppFrame app={app} light={light}>{body}</AppFrame>;
 
   if (app.slug === "simple-pomo") return framed(<SimplePomoPage app={app} />);
@@ -54,6 +55,7 @@ export default async function AppPage({ params }: { params: Promise<{ slug: stri
   if (app.slug === "sublog") return framed(<SubLogPage app={app} />);
   if (app.slug === "pay-cycle") return framed(<PayCyclePage app={app} />);
   if (app.slug === "flower") return framed(<FlowerPage app={app} />);
+  if (app.slug === "notch-cat") return framed(<NotchCatPage app={app} />);
 
   return framed(
     <div className="app-shell" lang="ja" data-tone={appTone(app.slug)}>
