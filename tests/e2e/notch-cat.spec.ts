@@ -32,6 +32,10 @@ test("NotchCat: the hero runs the island demo, shows the cat and links the Mac d
   const demo = page.locator(".nc-demo");
   await expect.poll(() => demo.evaluate((host) => host.shadowRoot?.childElementCount ?? 0)).toBeGreaterThan(0);
   expect(await demo.evaluate((host) => host.shadowRoot!.querySelector("[aria-hidden='true']") !== null)).toBe(true);
+  // デモはページに触れる部分を Shadow DOM の中へ閉じ込める。サイトの <html> に印を付けると、
+  // アイランドがノッチの形を取り違える（App-NotchCat e0b1fd6 の不具合）。
+  const htmlAttributes = await page.evaluate(() => [...document.documentElement.attributes].map((attribute) => attribute.name));
+  for (const name of ["data-notch", "data-dock", "data-motion", "style"]) expect(htmlAttributes, name).not.toContain(name);
   await expect(page.locator(".nc-caption")).toHaveText("アプリのアイランドを、架空のセッションで動かしています。拒否や許可を押しても、何も起きません。");
 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("NotchCatAI エージェントの様子を、画面のてっぺんに。");
