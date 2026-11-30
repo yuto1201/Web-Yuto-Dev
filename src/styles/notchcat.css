@@ -1,6 +1,11 @@
 /* NotchCat: the hero is the app's own island running under a MacBook notch (see NotchCatDemo).
-   The page keeps its own light palette in either site theme. All product styles stay inside .notchcat-site. */
+   The page follows the visitor's OS appearance (prefers-color-scheme), not the site's saved theme: light by
+   default, dark when the OS is dark. The dark wall stays lighter than the island so its edge shows.
+   All product styles stay inside .notchcat-site. */
 body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
+@media (prefers-color-scheme: dark) {
+  body:has(.notchcat-site) { background: #2e333d; color: #eef1f5; }
+}
 
 .notchcat-site {
   --nc-wall: #e6eaf0;
@@ -8,6 +13,9 @@ body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
   --nc-rule: #c6ceda;
   --nc-ink: #1b1f27;
   --nc-ink-2: #4a5263;
+  --nc-button: #1b1f27;
+  --nc-button-hover: #343a46;
+  --nc-button-ink: #fff;
   --nc-gutter: 16px;
   --nc-measure: 1040px;
   --nc-bar-h: 40px;
@@ -22,6 +30,19 @@ body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
   line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+@media (prefers-color-scheme: dark) {
+  .notchcat-site {
+    --nc-wall: #2e333d;
+    --nc-bar: #383e49;
+    --nc-rule: #4b5260;
+    --nc-ink: #eef1f5;
+    --nc-ink-2: #b6bdc9;
+    --nc-button: #eef1f5;
+    --nc-button-hover: #cfd5de;
+    --nc-button-ink: #15181e;
+    color-scheme: dark;
+  }
 }
 
 .notchcat-site *, .notchcat-site *::before, .notchcat-site *::after { box-sizing: border-box; }
@@ -120,12 +141,12 @@ body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
   min-height: 48px;
   padding: 0 24px;
   border-radius: 999px;
-  background: var(--nc-ink);
-  color: #fff;
+  background: var(--nc-button);
+  color: var(--nc-button-ink);
   font-weight: 700;
   text-decoration: none;
 }
-.notchcat-site .nc-download:hover { background: #343a46; }
+.notchcat-site .nc-download:hover { background: var(--nc-button-hover); }
 .notchcat-site .nc-get-note { max-width: 38em; color: var(--nc-ink-2); font-size: 14px; word-break: auto-phrase; text-wrap: pretty; }
 
 .notchcat-site .nc-footer {

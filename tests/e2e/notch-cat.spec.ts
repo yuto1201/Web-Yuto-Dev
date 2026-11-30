@@ -3,7 +3,8 @@ import { test, expect } from "@playwright/test";
 
 // NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけで、アプリの一覧には未登録。
 // 顔のアイランドは App-NotchCat が作ったデモ（public/apps/notch-cat/notchcat-demo.js）。
-const WALL = "rgb(230, 234, 240)";
+/** ページは OS の外観（prefers-color-scheme）に合わせる。サイトの保存テーマには従わない。 */
+const WALL = { light: "rgb(230, 234, 240)", dark: "rgb(46, 51, 61)" } as const;
 /** ページ側の動きを止める。色は実際の値のまま axe に判定させる。 */
 const FREEZE = "html *, html *::before, html *::after { animation: none !important; transition: none !important; }";
 
@@ -50,7 +51,7 @@ test("NotchCat: the hero runs the island demo, shows the cat and links the Mac d
   await expect(marks).toContainText("Grok とそのロゴは SpaceXSI の");
   await expect(marks).toContainText("これらの企業とは提携しておらず、承認や後援も受けていません。");
   await expect(page.getByRole("link", { name: "AppLibrary", exact: true })).toHaveAttribute("href", "/apps/");
-  await expect(page.locator("body")).toHaveCSS("background-color", WALL);
+  await expect(page.locator("body")).toHaveCSS("background-color", WALL.light);
 
   await page.addStyleTag({ content: FREEZE });
   // デモは aria-hidden の飾り。axe は Shadow DOM の中の文字の背景をページの壁紙と取り違えるので、ページ側だけを判定する。
@@ -60,11 +61,25 @@ test("NotchCat: the hero runs the island demo, shows the cat and links the Mac d
   expect(outside).toEqual([]);
 });
 
-test("NotchCat: the page keeps its own light palette when the saved theme is dark", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("applibrary_state", JSON.stringify({ theme: "dark", lang: "ja" })));
+test("NotchCat: the page follows the OS appearance, not the site's saved theme", async ({ page }) => {
+  // OS がダークならダーク。ページ側の文字の色の対比も、その配色で確かめる。
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/apps/notch-cat/");
+  await expect(page.locator("body")).toHaveCSS("background-color", WALL.dark);
+  await expect(page.getByRole("link", { name: "Mac 版をダウンロード", exact: true })).toHaveCSS("background-color", "rgb(238, 241, 245)");
+  await page.addStyleTag({ content: FREEZE });
+  const results = await new AxeBuilder({ page }).exclude(".nc-demo").withRules(["color-contrast"]).analyze();
+  expect(results.violations).toEqual([]);
+
+  // OS をライトに切り替えると、読み込み直さずにライトへ戻る。
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("body")).toHaveCSS("background-color", WALL.light);
+
+  // サイトでダークを保存していても、OS がライトならライト。
+  await page.evaluate(() => localStorage.setItem("applibrary_state", JSON.stringify({ theme: "dark", lang: "ja" })));
+  await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator("body")).toHaveCSS("background-color", WALL);
+  await expect(page.locator("body")).toHaveCSS("background-color", WALL.light);
 });
 
 for (const width of [320, 393, 768, 1280]) {
