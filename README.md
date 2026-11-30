@@ -21,6 +21,7 @@ Next.js の静的出力を Cloudflare Pages で配信する。サーバー処理
 npm ci
 python3 -m venv .venv-ogp
 .venv-ogp/bin/python -m pip install --disable-pip-version-check --no-deps --require-hashes -r tools/requirements-ogp.txt
+# Windows: venv は Python 3.13（.python-version）で作り、.venv-ogp/bin/python の代わりに .venv-ogp/Scripts/python.exe を使う
 npm run dev
 # → http://localhost:3000
 ```
