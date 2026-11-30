@@ -12,6 +12,10 @@ updates:
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
+      # 実行環境の Node 24 に型をそろえる（#175）。Node を上げるときに一緒に外す
+      - dependency-name: "@types/node"
+        update-types:
+          - version-update:semver-major
     groups:
       next-react:
         patterns:
