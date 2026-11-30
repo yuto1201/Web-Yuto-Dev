@@ -62,8 +62,8 @@ export async function checkRepository(root) {
       errors.push("OGP scripts must require the isolated Python environment");
     }
     const ogpRequirements = await readFile(path.join(root, "tools/requirements-ogp.txt"), "utf8");
-    if (!/^--require-hashes$/mu.test(ogpRequirements) || [...ogpRequirements.matchAll(/--hash=sha256:[0-9a-f]{64}/gu)].length < 2) {
-      errors.push("OGP Python dependencies must use verified hashes for macOS and Linux");
+    if (!/^--require-hashes$/mu.test(ogpRequirements) || [...ogpRequirements.matchAll(/--hash=sha256:[0-9a-f]{64}/gu)].length < 3) {
+      errors.push("OGP Python dependencies must use verified hashes for macOS, Linux and Windows");
     }
     if (lock.packages?.[""]?.engines?.node !== pkg.engines?.node || lock.packages?.[""]?.engines?.npm !== pkg.engines?.npm) errors.push("Lockfile runtime ranges disagree");
     for (const [name, value] of Object.entries({ ...pkg.dependencies, ...pkg.devDependencies })) {

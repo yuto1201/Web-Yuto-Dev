@@ -3,11 +3,14 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export function resolveOgpPython(root = process.cwd()) {
-  const isolated = path.join(root, ".venv-ogp", "bin", "python");
+export function resolveOgpPython(root = process.cwd(), platform = process.platform) {
+  // POSIX の venv は bin/python、Windows の venv は Scripts/python.exe に置かれる。
+  const isolated = platform === "win32"
+    ? path.join(root, ".venv-ogp", "Scripts", "python.exe")
+    : path.join(root, ".venv-ogp", "bin", "python");
   if (!existsSync(isolated)) {
     throw new Error(
-      "Missing .venv-ogp/bin/python. Run the OGP virtual-environment setup documented in README.md before npm checks.",
+      "Missing .venv-ogp/bin/python (Windows: .venv-ogp/Scripts/python.exe). Run the OGP virtual-environment setup documented in README.md before npm checks.",
     );
   }
   return isolated;

@@ -1,6 +1,6 @@
 # 検証と証拠
 
-ローカル/CI は Node 24.20.0 / npm 11.6.2 を用意して `npm ci` を実行する。`policy` が完全一致を検査する。fnm なら `fnm install` → `fnm use`、シェルの自動切替が働かない場合は `fnm exec --using=24.20.0 npm run verify` を使う。OGP 生成用 Python は `.python-version` の 3.13.18 に固定し、専用の `.venv-ogp` へ hash 検証した Pillow を導入する。npm の OGP script は `.venv-ogp/bin/python` を優先し、CI とローカルで同じ生成経路を使う。
+ローカル/CI は Node 24.20.0 / npm 11.6.2 を用意して `npm ci` を実行する。`policy` が完全一致を検査する。fnm なら `fnm install` → `fnm use`、シェルの自動切替が働かない場合は `fnm exec --using=24.20.0 npm run verify` を使う。OGP 生成用 Python は `.python-version` の 3.13.18 に固定し、専用の `.venv-ogp` へ hash 検証した Pillow を導入する。npm の OGP script は `.venv-ogp/bin/python`（Windows の venv では `.venv-ogp/Scripts/python.exe`）を使い、CI とローカルで同じ生成経路を使う。`tools/requirements-ogp.txt` は macOS arm64・Linux x86_64・Windows x86_64 の cp313 wheel の hash を持つ。Windows で生成した `public/ogp.png` が Linux と画素単位で一致することは 2026-11-30 に Pillow 11.3.0 で確認した。Windows では開発者モードか管理者でないとファイルの symlink を作れないため、`tests/static-server.test.mjs` の symlink を使う 2 件は skip になる。この 2 件は Linux の CI で必ず実行する。
 
 Cloudflare Pages のビルドは `.node-version` で Node 24.20.0 を指定する。npm の major は `engines.npm` と `.npmrc` の `engine-strict` が検査する。実際に選ばれた Node/npm は Pages のビルドログで確認する。ローカル/CI の完全一致検証と公開先のビルド結果は別に確認する。詳細は [公開手順](deploy/README.md)。
 
