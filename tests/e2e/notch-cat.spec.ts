@@ -25,7 +25,8 @@ test("NotchCat: the hero runs the island demo, shows the cat and links the Mac d
   page.on("request", (request) => {
     if (!request.url().startsWith(baseURL!) && !request.url().startsWith("data:")) outside.push(request.url());
   });
-  await page.goto("/apps/notch-cat/");
+  // Playwright のパソコンの設定は Windows を名乗るので、Mac として開く。
+  await visitAs(page, MAC_UA, 0);
 
   // App-NotchCat のデモが自分の Shadow DOM に描き、外枠を飾り（aria-hidden）にする。
   const demo = page.locator(".nc-demo");
@@ -64,7 +65,7 @@ test("NotchCat: the hero runs the island demo, shows the cat and links the Mac d
 test("NotchCat: the page follows the OS appearance, not the site's saved theme", async ({ page }) => {
   // OS がダークならダーク。ページ側の文字の色の対比も、その配色で確かめる。
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/apps/notch-cat/");
+  await visitAs(page, MAC_UA, 0);
   await expect(page.locator("body")).toHaveCSS("background-color", WALL.dark);
   await expect(page.getByRole("link", { name: "Mac 版をダウンロード", exact: true })).toHaveCSS("background-color", "rgb(238, 241, 245)");
   await page.addStyleTag({ content: FREEZE });
@@ -103,4 +104,50 @@ test("NotchCat: the keyboard never lands inside the demo", async ({ page }) => {
     await page.keyboard.press("Tab");
     expect(await demo.evaluate((host) => host.shadowRoot!.activeElement === null)).toBe(true);
   }
+});
+
+/** 閲覧者の OS を装う。出し分けは並び順と目立たせ方だけで、Mac 版のリンクはどの OS でも残る。 */
+async function visitAs(page: import("@playwright/test").Page, userAgent: string, touchPoints: number) {
+  await page.addInitScript(([ua, touch]) => {
+    Object.defineProperty(Navigator.prototype, "userAgent", { get: () => ua });
+    Object.defineProperty(Navigator.prototype, "maxTouchPoints", { get: () => touch });
+  }, [userAgent, touchPoints] as const);
+  await page.goto("/apps/notch-cat/");
+}
+
+const MAC_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15";
+const MAC_DMG = "https://github.com/yuto1201/Release-NotchCat/releases/latest/download/NotchCat-macOS-universal.dmg";
+
+test("NotchCat: a Mac visitor gets the Mac download first", async ({ page }) => {
+  await visitAs(page, MAC_UA, 0);
+  const get = page.locator(".nc-get");
+  await expect(get).toHaveAttribute("data-os", "mac");
+  await expect(get.locator(":scope > *").first()).toHaveText("Mac 版をダウンロード");
+  await expect(get.getByRole("link", { name: "Mac 版をダウンロード" })).not.toHaveClass(/nc-download-quiet/u);
+});
+
+test("NotchCat: a Windows visitor sees Windows first, with the Mac download kept quiet", async ({ page }) => {
+  await visitAs(page, "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0", 0);
+  const get = page.locator(".nc-get");
+  await expect(get).toHaveAttribute("data-os", "windows");
+  await expect(get.locator(":scope > *").first()).toHaveText("Windows 版は近日公開です。");
+  const mac = get.getByRole("link", { name: "Mac 版をダウンロード" });
+  await expect(mac).toHaveClass(/nc-download-quiet/u);
+  await expect(mac).toHaveAttribute("href", MAC_DMG);
+});
+
+test("NotchCat: a phone or an iPad is told it is an app for computers", async ({ page }) => {
+  // iPad の Safari は Mac を名乗るので、タッチの点で見分ける。
+  await visitAs(page, MAC_UA, 5);
+  const get = page.locator(".nc-get");
+  await expect(get).toHaveAttribute("data-os", "mobile");
+  await expect(get.locator(":scope > *").first()).toHaveText("Mac と Windows のパソコンで使うアプリです。");
+  await expect(get.getByRole("link", { name: "Mac 版をダウンロード" })).toHaveAttribute("href", MAC_DMG);
+});
+
+test("NotchCat: the written HTML offers the Mac download and the Windows plan before any script runs", async ({ request }) => {
+  const html = await (await request.get("/apps/notch-cat/")).text();
+  expect(html).toContain('data-os="unknown"');
+  expect(html).toContain(MAC_DMG);
+  expect(html).toContain("Windows 版は近日公開です。");
 });

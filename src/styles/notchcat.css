@@ -147,6 +147,17 @@ body:has(.notchcat-site) { background: #e6eaf0; color: #1b1f27; }
   text-decoration: none;
 }
 .notchcat-site .nc-download:hover { background: var(--nc-button-hover); }
+/* 閲覧者の OS 向けの版がまだ無いときの、控えめな Mac 版のリンク。 */
+.notchcat-site .nc-download-quiet {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--nc-rule);
+  background: transparent;
+  color: var(--nc-ink);
+  font-weight: 600;
+}
+.notchcat-site .nc-download-quiet:hover { background: var(--nc-bar); }
+.notchcat-site .nc-soon { font-size: 18px; font-weight: 700; word-break: auto-phrase; text-wrap: pretty; }
 .notchcat-site .nc-get-note { max-width: 38em; color: var(--nc-ink-2); font-size: 14px; word-break: auto-phrase; text-wrap: pretty; }
 
 .notchcat-site .nc-footer {

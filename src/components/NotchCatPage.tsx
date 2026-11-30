@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { NotchCatDemo } from "@/components/NotchCatDemo";
+import { NotchCatGet } from "@/components/NotchCatGet";
 import "@/styles/notchcat.css";
-
-/** 常に最新の Mac 版（v0.9.0 から。署名と公証つきのユニバーサル版の DMG）を指す。 */
-const MAC_DOWNLOAD = "https://github.com/yuto1201/Release-NotchCat/releases/latest/download/NotchCat-macOS-universal.dmg";
 
 /** NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけ。アプリの一覧には未登録。 */
 export function NotchCatPage() {
@@ -31,7 +29,8 @@ export function NotchCatPage() {
             <h1 id="nc-title" className="nc-title">
               <span className="nc-wordmark" lang="en">NotchCat</span>
               <span className="nc-headline">
-                <span className="nc-phrase">AI エージェントの様子を、</span>
+                <span className="nc-phrase">AI エージェントの</span>
+                <span className="nc-phrase">様子を、</span>
                 <span className="nc-phrase">画面のてっぺんに。</span>
               </span>
             </h1>
@@ -44,14 +43,7 @@ export function NotchCatPage() {
               <li>無料</li>
               <li>β テスト中（0.9）</li>
             </ul>
-            <div className="nc-get">
-              <a className="nc-download" href={MAC_DOWNLOAD}>
-                Mac 版をダウンロード
-              </a>
-              <p className="nc-get-note">
-                Apple シリコンと Intel の Mac に対応しています。無料で使えます。ソースコードは公開していません。Windows 版は近日公開です。
-              </p>
-            </div>
+            <NotchCatGet />
           </div>
         </section>
       </main>
