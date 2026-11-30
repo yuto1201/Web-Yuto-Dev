@@ -3,7 +3,7 @@ import { NotchCatDemo } from "@/components/NotchCatDemo";
 import "@/styles/notchcat.css";
 
 /** 常に最新の Mac 版（v0.9.0 から。署名と公証つきのユニバーサル版の DMG）を指す。 */
-const MAC_DOWNLOAD = "https://github.com/yuto1201/notchcat/releases/latest/download/NotchCat-macOS-universal.dmg";
+const MAC_DOWNLOAD = "https://github.com/yuto1201/Release-NotchCat/releases/latest/download/NotchCat-macOS-universal.dmg";
 
 /** NotchCat のホームページ（Issue #168）。今は最初の画面（顔）だけ。アプリの一覧には未登録。 */
 export function NotchCatPage() {

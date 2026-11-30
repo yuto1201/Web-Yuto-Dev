@@ -42,7 +42,7 @@ test("NotchCat: the hero runs the island demo, shows the cat and links the Mac d
     "β テスト中（0.9）",
   ]);
   const download = page.getByRole("link", { name: "Mac 版をダウンロード", exact: true });
-  await expect(download).toHaveAttribute("href", "https://github.com/yuto1201/notchcat/releases/latest/download/NotchCat-macOS-universal.dmg");
+  await expect(download).toHaveAttribute("href", "https://github.com/yuto1201/Release-NotchCat/releases/latest/download/NotchCat-macOS-universal.dmg");
   await expect(page.locator(".nc-get-note")).toContainText("Windows 版は近日公開です。");
   // 「無料で使えるが、すべての権利を留保」なので、オープンソースとは書かない。
   await expect(page.locator(".notchcat-site")).not.toContainText(/MIT|オープンソース/u);
