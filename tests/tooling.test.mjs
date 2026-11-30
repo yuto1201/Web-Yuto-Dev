@@ -50,18 +50,21 @@ describe("development checks", () => {
   });
   it("requires the isolated OGP Python and fails closed when it is absent", async () => {
     const root = await fixture();
-    expect(() => resolveOgpPython(root)).toThrow(/Missing \.venv-ogp\/bin\/python/u);
+    expect(() => resolveOgpPython(root, "linux")).toThrow(/Missing \.venv-ogp\/bin\/python/u);
     const isolated = path.join(root, ".venv-ogp/bin/python");
     await mkdir(path.dirname(isolated), { recursive: true });
     await writeFile(isolated, "");
-    expect(resolveOgpPython(root)).toBe(isolated);
+    expect(resolveOgpPython(root, "linux")).toBe(isolated);
   });
-  it("finds the isolated OGP Python in a Windows virtual environment", async () => {
+  it("uses only the Windows virtual-environment Python on Windows", async () => {
     const root = await fixture();
+    await mkdir(path.join(root, ".venv-ogp/bin"), { recursive: true });
+    await writeFile(path.join(root, ".venv-ogp/bin/python"), "");
+    expect(() => resolveOgpPython(root, "win32")).toThrow(/Missing/u);
     const isolated = path.join(root, ".venv-ogp/Scripts/python.exe");
     await mkdir(path.dirname(isolated), { recursive: true });
     await writeFile(isolated, "");
-    expect(resolveOgpPython(root)).toBe(isolated);
+    expect(resolveOgpPython(root, "win32")).toBe(isolated);
   });
   it("keeps Pages security headers and immutable caching on hashed assets only", async () => {
     const source = await readFile("public/_headers", "utf8");

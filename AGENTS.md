@@ -40,7 +40,7 @@ Next.js の静的出力 (`output: "export"`) を Cloudflare Pages で配信し�
 npm ci             # 固定依存の取得
 python3 -m venv .venv-ogp
 .venv-ogp/bin/python -m pip install --disable-pip-version-check --no-deps --require-hashes -r tools/requirements-ogp.txt
-# Windows では 2 行目以降の .venv-ogp/bin/python を .venv-ogp/Scripts/python.exe に読み替える
+# Windows: venv は Python 3.13（.python-version）で作り、上の行の .venv-ogp/bin/python を .venv-ogp/Scripts/python.exe に読み替える
 npm run dev        # 開発サーバー
 npm run build      # 静的出力を out/ へ生成
 npm run check      # 方針・文書・生成物・typecheck・lint・テスト・build

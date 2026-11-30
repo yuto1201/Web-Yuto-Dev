@@ -52,9 +52,13 @@ it("serves exported routes and real 404s without SPA fallback", async (ctx) => {
   expect((await fetch(url, { method: "POST" })).status).toBe(405);
 });
 
-it("refuses encoded traversal, malformed URLs and symlinks outside out", async (ctx) => {
+it("refuses symlinks outside out", async (ctx) => {
   const url = await fixture(ctx, { escapedFile: true });
   expect((await fetch(`${url}/escaped.txt`)).status).toBe(403);
+});
+
+it("refuses encoded traversal and malformed URLs", async (ctx) => {
+  const url = await fixture(ctx);
   expect((await fetch(`${url}/%ZZ`)).status).toBe(400);
   const response = await new Promise((resolve, reject) => {
     request(url, { path: "/%2e%2e/private.txt" }, (res) => { res.resume(); resolve(res.statusCode); }).on("error", reject).end();
