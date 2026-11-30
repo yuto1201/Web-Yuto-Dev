@@ -56,6 +56,13 @@ describe("development checks", () => {
     await writeFile(isolated, "");
     expect(resolveOgpPython(root)).toBe(isolated);
   });
+  it("finds the isolated OGP Python in a Windows virtual environment", async () => {
+    const root = await fixture();
+    const isolated = path.join(root, ".venv-ogp/Scripts/python.exe");
+    await mkdir(path.dirname(isolated), { recursive: true });
+    await writeFile(isolated, "");
+    expect(resolveOgpPython(root)).toBe(isolated);
+  });
   it("keeps Pages security headers and immutable caching on hashed assets only", async () => {
     const source = await readFile("public/_headers", "utf8");
     const blocks = new Map(source.trim().split(/\n\s*\n/u).map((block) => {
