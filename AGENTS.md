@@ -27,7 +27,7 @@ Next.js の静的出力 (`output: "export"`) を Cloudflare Pages で配信し�
 
 ## 開発フロー
 
-- 1 Issue / 1 branch / 1 PR。ブランチは `dev` から切り、PR は `dev` に出す。Codex は `codex/<issue>-<slug>`、Claude は `claude/<issue>-<slug>`。Dependabot の PR は branch 名と Issue の例外（`docs/workflow.md`）。
+- 1 Issue / 1 branch / 1 PR。ブランチは `dev` から切り、PR は `dev` に出す。Codex は `codex/<issue>-<slug>`、Claude は `claude/<issue>-<slug>`。Dependabot の PR と、リリース用の `release/<YYYY-MM-DD>` は branch 名と Issue の例外（`docs/workflow.md`）。
 - `dev` へのマージは、verify、CI と必要なレビューが通ればユーザーの承認なしで行う。本番に出す `dev` → `main` のマージ（リリース）だけ、ユーザーの承認を得る（`docs/workflow.md` の「dev とリリース」）。
 - `config/project.json` は静的サイトの構成、`config/workflow.json` はレビュー規約、`config/acceptance.json` は受け入れ条件とテストの対応、`config/github-ruleset.json` は main の Ruleset export です。
 - 通常変更は実装者と別系統のレビュー、統治・ツール・CI・配信等の変更は OpenAI / Anthropic 両系統の読み取り専用レビューを必要とします。実際のモデルが不明な出力を承認扱いにしません。
@@ -136,7 +136,7 @@ App Store 審査ではプライバシーポリシー URL が必須です。各�
 
 ## 公開とデプロイ
 
-作業の PR は `dev` にマージし、区切りのよいところで `dev` から `main` への PR（リリース）を、ユーザーの承認を得てマージします。`main` への push で Cloudflare Pages が本番に自動デプロイし、`dev` への push は確認用のプレビュー（<https://dev.applibrary-ag2.pages.dev/>）に出ます。`main` と `dev` へは直接 push しません（リリースの後に `main` を `dev` に取り込み直すときだけ、`dev` へ push します）。
+作業の PR は `dev` にマージし、区切りのよいところで、`dev` の Head から切った `release/<YYYY-MM-DD>` から `main` への PR（リリース）を、ユーザーの承認を得てマージします（`dev` 自体を PR の元にしない）。`main` への push で Cloudflare Pages が本番に自動デプロイし、`dev` への push は確認用のプレビュー（<https://dev.applibrary-ag2.pages.dev/>）に出ます。`main` と `dev` へは直接 push しません（リリースの後に `main` を `dev` に取り込み直すときだけ、`dev` へ push します）。
 
 `public/_headers` がセキュリティヘッダとキャッシュ制御を持ちます。CSP を緩める変更は理由を PR に書きます。
 
