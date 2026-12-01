@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "baseBranch": "main",
+  "baseBranch": "dev",
+  "releaseBranch": "main",
   "branchPrefixes": ["codex", "claude"],
   "highRiskPaths": [
     "AGENTS.md", "CLAUDE.md", ".github/", ".codex/", ".claude/",

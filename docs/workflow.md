@@ -13,7 +13,7 @@
 
 ## dev とリリース
 
-2026-12-01 にユーザーが決めた流れ。作業を `main` に直接マージせず、いったん `dev` に入れる。
+2026-12-01 にユーザーが決めた流れ。作業を `main` に直接マージせず、いったん `dev` に入れる。`config/workflow.json` の `baseBranch`（作業の PR の行き先、`dev`）と `releaseBranch`（本番に出すブランチ、`main`）も、この流れを表す。
 
 - `dev` は、作業をまとめて確かめるためのブランチ。push するたびに Cloudflare Pages のプレビュー <https://dev.applibrary-ag2.pages.dev/> に出る（`noindex` で、本番には出ない）。
 - 作業の PR は `dev` に squash merge する。マージの前に、PR を最新の `dev` に追随させ、その Head で `npm run verify`、CI（`Repository checks` と `Browser checks`）、必要なレビューが通っていることを確かめる。`dev` には保護の設定がないので、CI は GitHub が強制せず、この手順で確かめる。
