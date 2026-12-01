@@ -28,7 +28,7 @@ Next.js の静的出力 (`output: "export"`) を Cloudflare Pages で配信し�
 ## 開発フロー
 
 - 1 Issue / 1 branch / 1 PR。ブランチは `dev` から切り、PR は `dev` に出す。Codex は `codex/<issue>-<slug>`、Claude は `claude/<issue>-<slug>`。Dependabot の PR は branch 名と Issue の例外（`docs/workflow.md`）。
-- `dev` へのマージは、verify と必要なレビューが通ればユーザーの承認なしで行う。本番に出す `dev` → `main` のマージ（リリース）だけ、ユーザーの承認を得る（`docs/workflow.md` の「dev とリリース」）。
+- `dev` へのマージは、verify、CI と必要なレビューが通ればユーザーの承認なしで行う。本番に出す `dev` → `main` のマージ（リリース）だけ、ユーザーの承認を得る（`docs/workflow.md` の「dev とリリース」）。
 - `config/project.json` は静的サイトの構成、`config/workflow.json` はレビュー規約、`config/acceptance.json` は受け入れ条件とテストの対応、`config/github-ruleset.json` は main の Ruleset export です。
 - 通常変更は実装者と別系統のレビュー、統治・ツール・CI・配信等の変更は OpenAI / Anthropic 両系統の読み取り専用レビューを必要とします。実際のモデルが不明な出力を承認扱いにしません。
 - PR のレビューは対象 Head に結びつけ、所有者が実際の出力と照合します。自動承認ゲートは導入しておらず、CI の成功はレビュー承認ではありません。
