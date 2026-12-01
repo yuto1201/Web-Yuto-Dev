@@ -1063,6 +1063,8 @@ test("robots と sitemap が全静的ルートを公開する", async ({ request
   const sitemap = await sitemapResponse.text();
   const actual = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map((match) => match[1]).sort();
   const expected = (await exportedIndexRoutes())
+    // テンプレートのサイト（site-template ブランチだけ、Issue #180）は sitemap に載せない。
+    .filter((route) => !route.startsWith("/template/"))
     .map((route) => new URL(route, "https://yutodev.com/").href)
     .sort();
   expect(actual).toEqual(expected);

@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from "react";
 import type { App } from "@/data/schema";
-import { deskApp, statusStamp } from "@/lib/sticker-desk";
+import { deskApp, statusStamp, type StickerShape } from "@/lib/sticker-desk";
 import { ORIGIN, type Point } from "@/lib/drag";
 import { shellBounds } from "@/lib/sticker-bounds";
 import { VinylSticker } from "@/components/VinylSticker";
 
-export function SpecimenSticker({ app }: { app: App }) {
-  const desk = deskApp(app.slug);
+/** shape を渡すと机（registry）の配置を見ない。registry に無いアプリ（テンプレートの架空のアプリ）用。 */
+export function SpecimenSticker({ app, shape }: { app: App; shape?: StickerShape }) {
+  const stickerShape = shape ?? deskApp(app.slug).shape;
   const [offset, setOffset] = useState<Point>(ORIGIN);
   const [held, setHeld] = useState(false);
   const [resetToken, setResetToken] = useState(0);
@@ -29,7 +30,7 @@ export function SpecimenSticker({ app }: { app: App }) {
     <div className="specimen-slot" aria-hidden="true">
       <VinylSticker
         deskKey={`specimen-${app.slug}`}
-        shape={desk.shape}
+        shape={stickerShape}
         stamp={statusStamp(app.status)}
         offset={offset}
         tilt={-6}
