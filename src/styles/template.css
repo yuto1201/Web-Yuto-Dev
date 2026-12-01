@@ -1,0 +1,25 @@
+/* テンプレートのサイト（/template/、site-template ブランチだけ）の並べ方。.tpl- の外には効かせない。 */
+.app-shell .tpl-states { padding: 48px 0 64px; }
+.app-shell .tpl-state { margin-top: 56px; }
+.app-shell .tpl-state > p { margin: 8px 0 20px; }
+.app-shell .tpl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  list-style: none;
+}
+.app-shell .tpl-row li {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+/* 枠の出し分けの中身。light を渡すページは、本物の専用ページ（.caflog-site など）と同じく自分で明るい地を持つ。
+   持たないと、保存テーマが dark のとき枠の見出し（濃い文字）が暗い地に沈む。 */
+.tpl-frame-body {
+  width: min(var(--measure), calc(100% - 40px));
+  margin: 48px auto 24px;
+}
+.tpl-frame-body h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 400; margin: 8px 0 12px; }
+body:has(.tpl-frame-body[data-light]) { background: #ffffff; color: #111111; color-scheme: light; }
+.tpl-frame-body[data-light] a { color: #164bca; }

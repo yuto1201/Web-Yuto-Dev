@@ -12,7 +12,10 @@ async function expectNoAxeIssues(page: Page) {
 }
 
 test("テンプレートの全ページが noindex で、sitemap に載らない", async ({ page, request }) => {
-  for (const path of ["/template/", "/template/app/", "/template/app/privacy/", "/template/app/terms/", "/template/app/support/"]) {
+  for (const path of [
+    "/template/", "/template/app/", "/template/app/privacy/", "/template/app/terms/", "/template/app/support/",
+    "/template/states/", "/template/states/frame/store/", "/template/states/frame/light/",
+  ]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
     await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/u);
@@ -64,9 +67,46 @@ test("法務の見本は架空と明記し、見出しの階層を保つ", async
 
 test("320px で横にはみ出さない", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ["/template/", "/template/app/", "/template/app/support/"]) {
+  for (const path of ["/template/", "/template/app/", "/template/app/support/", "/template/states/", "/template/states/frame/store/"]) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
+});
+
+test("部品の状態：状態ラベル、シールの印、ギャラリーの枚数", async ({ page }) => {
+  await page.goto("/template/states/");
+  const stamps = { alpha: "α", beta: "β", release: null, archived: null } as const;
+  for (const [status, stamp] of Object.entries(stamps)) {
+    const item = page.locator(`[data-status="${status}"]`);
+    await expect(item.locator(".hero-status")).toHaveCount(status === "release" ? 0 : 1);
+    await expect(item.locator(".specimen-slot")).toHaveCount(1);
+    // 印は文字ではなく data-mark を CSS で描く。
+    const marks = item.locator(".sticker-stamp");
+    if (stamp) await expect(marks.first()).toHaveAttribute("data-mark", stamp);
+    else await expect(marks).toHaveCount(0);
+  }
+  await expect(page.locator('[data-shots="0"] .shot-gallery')).toHaveCount(0);
+  await expect(page.locator('[data-shots="1"] .shot-gallery img')).toHaveCount(1);
+  await expect(page.locator('[data-shots="1"] .shot-step')).toHaveCount(0);
+  await expect(page.locator('[data-shots="3"] .shot-thumb')).toHaveCount(3);
+  await expectNoAxeIssues(page);
+});
+
+test("枠の出し分け：App Store で公開中、明るい枠", async ({ page }) => {
+  await page.goto("/template/states/frame/store/");
+  const about = page.locator(".app-frame-about");
+  await expect(about.locator(".app-frame-store")).toHaveAttribute("href", "https://example.com/");
+  await expect(about.locator("dd", { hasText: "1.0（架空）" })).toBeVisible();
+  await expect(about.getByRole("link", { name: /利用規約/u })).toHaveCount(0);
+  await expect(about.getByRole("link", { name: /サポート/u })).toHaveAttribute("href", "/apps/#contact");
+  await expectNoAxeIssues(page);
+
+  await page.addInitScript(() => localStorage.setItem("applibrary_state", JSON.stringify({ theme: "dark" })));
+  await page.goto("/template/states/frame/light/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".app-frame")).toHaveAttribute("data-frame-light", "");
+  await expect(page.locator(".app-frame-strip")).toHaveCSS("background-color", "rgb(220, 238, 255)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expectNoAxeIssues(page);
 });

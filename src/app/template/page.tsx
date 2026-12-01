@@ -9,6 +9,7 @@ const pages = [
   { href: "/template/app/privacy/", title: "プライバシーポリシー", note: "法務ページの形。先頭の帯、← 戻る、本文、フッター。" },
   { href: "/template/app/terms/", title: "利用規約", note: "同じ形の利用規約。" },
   { href: "/template/app/support/", title: "サポート", note: "同じ形のサポート。" },
+  { href: "/template/states/", title: "部品の状態", note: "状態ラベルとシールの印、ギャラリーの枚数、共通の枠の出し分け（App Store・明るい枠）。" },
 ];
 
 export default function TemplateIndex() {
