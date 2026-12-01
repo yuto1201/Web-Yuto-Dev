@@ -10,7 +10,7 @@
 | DNS | `yutodev.com` CNAME → `applibrary-ag2.pages.dev`（Pages custom domain）、DNS only。`app` CNAME → `applibrary-ag2.pages.dev` と `www` CNAME → `yutodev.com` は proxied で、Redirect Rules により `yutodev.com` へ 301 |
 | ソース | `yuto1201/Web-yutodev` の Git 連携（2026-11-14 に `Web-AppLibrary` から改名） |
 | 本番ブランチ | `main`（自動本番デプロイ有効） |
-| プレビュー | PR ブランチの Pages preview deployment |
+| プレビュー | PR ブランチと `dev` の Pages preview deployment。`dev` は <https://dev.applibrary-ag2.pages.dev/>（作業をまとめて確かめる場所。本番には `dev` → `main` のリリースで出す。`docs/workflow.md` の「dev とリリース」） |
 | ビルド | `npm run build`、出力ディレクトリ `out` |
 | Node | `.node-version` の `24.20.0`（Pages の build image v3） |
 

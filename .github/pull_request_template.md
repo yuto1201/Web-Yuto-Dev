@@ -1,4 +1,6 @@
-Closes #
+Refs #
+
+<!-- 作業の PR は dev に出す。dev へのマージでは Issue は閉じないので Refs にし、リリース（dev → main）の PR に Closes #N を並べる。 -->
 
 ## 目的と変更内容
 
