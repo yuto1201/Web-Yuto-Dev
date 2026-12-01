@@ -9,6 +9,7 @@ const pages = [
   { href: "/template/app/privacy/", title: "プライバシーポリシー", note: "法務ページの形。先頭の帯、← 戻る、本文、フッター。" },
   { href: "/template/app/terms/", title: "利用規約", note: "同じ形の利用規約。" },
   { href: "/template/app/support/", title: "サポート", note: "同じ形のサポート。" },
+  { href: "/template/dedicated/", title: "専用ページの書き始め", note: "アプリごとの専用ページ（CafLog・PayCycle などの組み方）。.tpl-site の中だけに効く CSS と明るい専用配色、明るい枠。" },
   { href: "/template/states/", title: "部品の状態", note: "状態ラベルとシールの印、ギャラリーの枚数、共通の枠の出し分け（App Store・明るい枠）。" },
 ];
 
@@ -32,6 +33,7 @@ export default function TemplateIndex() {
         <ul>
           <li><code>src/data/template-sample.ts</code>：架空のアプリの registry の 1 件、法務の見本</li>
           <li><code>src/app/template/app/page.tsx</code>：<code>src/app/apps/[slug]/page.tsx</code> の既定の詳細の写し</li>
+          <li><code>src/components/TemplateSitePage.tsx</code> と <code>src/styles/template-site.css</code>：専用ページの書き始め。tpl- を自分のアプリの接頭辞に置き換える</li>
           <li><code>src/app/template/app/[doc]/page.tsx</code>：<code>src/app/apps/[slug]/privacy|terms|support/page.tsx</code> の形の写し</li>
         </ul>
       </main>

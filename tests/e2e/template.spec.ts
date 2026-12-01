@@ -15,6 +15,7 @@ test("テンプレートの全ページが noindex で、sitemap に載らない
   for (const path of [
     "/template/", "/template/app/", "/template/app/privacy/", "/template/app/terms/", "/template/app/support/",
     "/template/states/", "/template/states/frame/store/", "/template/states/frame/light/",
+    "/template/dedicated/",
   ]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);
@@ -67,7 +68,7 @@ test("法務の見本は架空と明記し、見出しの階層を保つ", async
 
 test("320px で横にはみ出さない", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ["/template/", "/template/app/", "/template/app/support/", "/template/states/", "/template/states/frame/store/"]) {
+  for (const path of ["/template/", "/template/app/", "/template/app/support/", "/template/states/", "/template/states/frame/store/", "/template/dedicated/"]) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(0);
@@ -109,4 +110,29 @@ test("枠の出し分け：App Store で公開中、明るい枠", async ({ page
   await expect(page.locator(".app-frame-strip")).toHaveCSS("background-color", "rgb(220, 238, 255)");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expectNoAxeIssues(page);
+});
+
+test("専用ページの書き始め：registry の中身、ページ内リンク、保存した dark でも明るい専用配色", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("applibrary_state", JSON.stringify({ theme: "dark" })));
+  await page.goto("/template/dedicated/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+  const site = page.locator(".tpl-site");
+  await expect(site).toHaveAttribute("lang", "ja");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 246, 242)");
+  await expect(site).toHaveCSS("color", "rgb(29, 34, 48)");
+  await expect(page.locator(".app-frame")).toHaveAttribute("data-frame-light", "");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("サンプルアプリ（架空）");
+  await expect(site.locator(".tpl-features li")).toHaveCount(4);
+  await expect(site.locator(".shot-thumb")).toHaveCount(3);
+  // スクロールすると固定のヘッダーがヒーローに重なり axe が背景を判定できないので、先頭で測る。
+  await expectNoAxeIssues(page);
+
+  await site.locator(".tpl-actions a", { hasText: "できること" }).click();
+  await expect(page).toHaveURL(/#features$/u);
+
+  const question = site.locator(".tpl-questions details").first();
+  await question.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  await expect(question).toHaveAttribute("open", "");
 });

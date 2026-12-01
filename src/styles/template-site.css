@@ -1,0 +1,93 @@
+/* 専用ページの書き始め（テンプレートのサイト、Issue #180）。写すときは tpl- と --tpl- を自分のアプリの接頭辞に置き換える。
+   規則はすべて .tpl-site の中に閉じる。:root・無条件の body・汎用の .hero には書かない。
+   明るい専用配色なので、保存テーマが dark でもこの色を保つ（ページ側で AppFrame に light を渡す）。 */
+body:has(.tpl-site) { background: #f7f6f2; }
+.tpl-site {
+  --tpl-paper: #f7f6f2;
+  --tpl-surface: #ffffff;
+  --tpl-ink: #1d2230;
+  --tpl-muted: #4f5666;
+  --tpl-rule: #dcdad3;
+  --tpl-accent: #0f6b6b; /* 白い文字を載せても読める濃さにする */
+  --tpl-gutter: clamp(20px, 5vw, 72px);
+  min-height: 100svh;
+  background: var(--tpl-paper);
+  color: var(--tpl-ink);
+  color-scheme: light;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.tpl-site *, .tpl-site *::before, .tpl-site *::after { box-sizing: border-box; }
+.tpl-site :where(h1, h2, h3, p, ul, figure) { margin: 0; }
+.tpl-site :where(ul) { padding: 0; list-style: none; }
+.tpl-site img { display: block; max-width: 100%; }
+.tpl-site a { color: inherit; }
+.tpl-site :where(a, button, summary, [tabindex]):focus-visible { outline: 3px solid var(--tpl-accent); outline-offset: 4px; }
+.tpl-site :where(section, main) { scroll-margin-top: 88px; }
+.tpl-site .tpl-wrap { width: min(1120px, calc(100% - var(--tpl-gutter) * 2)); margin-inline: auto; }
+.tpl-site .tpl-sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.tpl-site .tpl-skip {
+  position: fixed; top: 12px; left: 16px; z-index: 100;
+  padding: 10px 18px; border-radius: 8px; background: var(--tpl-ink); color: #fff;
+  transform: translateY(-180%);
+}
+.tpl-site .tpl-skip:focus { transform: translateY(0); }
+
+/* ヘッダー：ページ内リンクだけ。戻る道と法務は共通の枠が持つ。 */
+.tpl-site .tpl-header { position: sticky; top: 0; z-index: 30; background: var(--tpl-paper); border-bottom: 1px solid var(--tpl-rule); }
+.tpl-site .tpl-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.tpl-site .tpl-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.tpl-site .tpl-brand img { border-radius: 8px; }
+.tpl-site .tpl-links { display: flex; gap: 20px; font-size: 14px; }
+.tpl-site .tpl-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--tpl-muted); }
+.tpl-site .tpl-links a:hover { color: var(--tpl-ink); }
+
+/* ヒーロー */
+.tpl-site .tpl-hero { padding: clamp(48px, 9vw, 120px) 0; }
+.tpl-site .tpl-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; }
+.tpl-site .tpl-status {
+  display: inline-block; margin-bottom: 20px; padding: 2px 12px;
+  border: 1px solid var(--tpl-accent); border-radius: 999px; color: var(--tpl-accent); font-size: 13px;
+}
+.tpl-site .tpl-headline { font-size: clamp(36px, 6vw, 64px); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+.tpl-site .tpl-intro { max-width: 36em; margin-top: 24px; color: var(--tpl-muted); }
+.tpl-site .tpl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+.tpl-site .tpl-button {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+  border-radius: 999px; background: var(--tpl-accent); color: #fff; font-weight: 600; text-decoration: none;
+}
+.tpl-site .tpl-text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.tpl-site .tpl-meta { margin-top: 20px; color: var(--tpl-muted); font-size: 14px; }
+.tpl-site .tpl-hero-icon img { width: clamp(140px, 20vw, 240px); height: auto; border-radius: 22%; box-shadow: 0 18px 40px rgb(29 34 48 / 0.14); }
+
+/* 節 */
+.tpl-site .tpl-section { padding: clamp(48px, 8vw, 96px) 0; border-top: 1px solid var(--tpl-rule); }
+.tpl-site .tpl-section-title { margin-bottom: 32px; font-size: clamp(24px, 3vw, 32px); font-weight: 600; }
+.tpl-site .tpl-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tpl-site .tpl-features li { padding: 24px; border: 1px solid var(--tpl-rule); border-radius: 16px; background: var(--tpl-surface); }
+.tpl-site .tpl-features h3 { font-size: 18px; font-weight: 600; }
+.tpl-site .tpl-features p { margin-top: 8px; color: var(--tpl-muted); }
+.tpl-site .tpl-questions { display: grid; gap: 12px; max-width: 760px; }
+.tpl-site .tpl-questions details { border: 1px solid var(--tpl-rule); border-radius: 12px; background: var(--tpl-surface); }
+.tpl-site .tpl-questions summary { display: flex; align-items: center; min-height: 56px; padding: 0 20px; font-weight: 600; cursor: pointer; }
+.tpl-site .tpl-questions p { padding: 0 20px 20px; color: var(--tpl-muted); }
+
+/* 共通のギャラリー（ScreenshotGallery）は app-page.css の .app-shell の外では素のままなので、ここで整える。 */
+.tpl-site .shot-gallery { display: grid; justify-items: center; gap: 16px; }
+.tpl-site .shot-featured img { width: min(300px, 70vw); height: auto; border: 1px solid var(--tpl-rule); border-radius: 24px; }
+.tpl-site .shot-nav { display: flex; align-items: center; gap: 16px; }
+.tpl-site .shot-step { min-height: 44px; padding: 0 18px; border: 1px solid var(--tpl-ink); border-radius: 999px; background: transparent; color: var(--tpl-ink); font: inherit; cursor: pointer; }
+.tpl-site .shot-thumbs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.tpl-site .shot-thumb { width: 56px; padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; }
+.tpl-site .shot-thumb[aria-pressed="true"] { border-color: var(--tpl-accent); }
+.tpl-site .shot-thumb img { border-radius: 8px; }
+
+@media (max-width: 720px) {
+  .tpl-site .tpl-links { display: none; }
+  .tpl-site .tpl-hero-grid { grid-template-columns: 1fr; }
+  .tpl-site .tpl-hero-icon { order: -1; }
+}
