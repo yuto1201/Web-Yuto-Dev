@@ -33,5 +33,7 @@ export default defineConfig([
     ".venv-ogp/**",
     "next-env.d.ts",
     ".artifacts/**",
+    // App-NotchCat が作ったビルド済みのデモ。そのまま配信し、ここでは直さない（docs/design/app-page.md）。
+    "public/apps/notch-cat/notchcat-demo.js",
   ]),
 ]);
