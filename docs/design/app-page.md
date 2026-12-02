@@ -72,7 +72,7 @@ Issue #92 のユーザー依頼により、法務 3 ページと合わせて紹�
 
 ## NotchCat のページ（独立したリポジトリへ移した）
 
-Issue #168 で `/apps/notch-cat/` に作った NotchCat のホームページは、2026-12-02 にユーザーの判断で独立したリポジトリ `yuto1201/Web-Notch-Cat` へ移した（移す前の最後の状態は `dev` の `36257ea`、ページは `6efd330`）。公開先は notchcat.yutodev.com の予定。このリポジトリからはページ・デモ・テストを消した。アプリの一覧に載せるときは、新しいサイトへのリンク（`siteUrl`）にする（registry の `platforms` に Windows が無いことは、そのとき決める）。
+Issue #168 で `/apps/notch-cat/` に作った NotchCat のホームページは、2026-12-02 にユーザーの判断で独立したリポジトリ `yuto1201/Web-Notch-Cat` へ移した（ページは `dev` の `36257ea` で入った `6efd330` の状態のまま、`b486e18` まで変わっていない）。公開先は notchcat.yutodev.com の予定。このリポジトリからはページ・デモ・テストを消した。アプリの一覧に載せるときは Dev-Tools と同じ形にする。このサイトに `/apps/notch-cat/` の詳細ページを置き、`siteUrl` で新しいサイトへ案内し、プライバシーポリシーの本文も要る（`tests/registry.test.ts`）。そのときは `/apps/notch-cat/` と `/apps/notch-cat/privacy/` がこのサイトのページに戻るので、`main` に出したら `config/kept-urls.json` に足す。registry の `platforms` に Windows が無いことも、そのとき決める。
 
 ## 共通の境界と公開情報
 
