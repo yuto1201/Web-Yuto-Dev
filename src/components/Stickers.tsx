@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { getApp } from "@/data/registry";
+import { appHref } from "@/lib/app-href";
 import { useSiteState } from "@/lib/state";
 import { useActivate } from "@/lib/activate";
 import { ORIGIN, type Point } from "@/lib/drag";
@@ -26,7 +27,7 @@ export function Stickers() {
       const app = getApp(item.slug)!;
       return {
         desk: item,
-        href: `/apps/${app.slug}/`,
+        href: appHref(app),
         slug: app.slug,
         label: app.name,
         color: app.accent,

@@ -6,7 +6,7 @@ import type { App } from "@/data/schema";
 import type { AppLinks } from "@/lib/app-links";
 
 /** 「ほかのアプリ」のカードが描くものだけ。App 全体をクライアントへ送らない。 */
-export type FrameOther = Pick<App, "slug" | "name" | "tagline" | "accent" | "icon">;
+export type FrameOther = Pick<App, "slug" | "name" | "tagline" | "accent" | "icon"> & { href: string };
 import { statusLabel } from "@/lib/labels";
 import { useSiteState } from "@/lib/state";
 
@@ -105,7 +105,7 @@ export function AppFrameView({
         <h2 id="app-frame-others-h">{t.others_title}</h2>
         <div className="app-frame-grid">
           {others.map((other) => (
-            <Link key={other.slug} className="app-frame-card" href={`/apps/${other.slug}/`} style={colorStyle(other.accent)}>
+            <Link key={other.slug} className="app-frame-card" href={other.href} style={colorStyle(other.accent)}>
               {/* 静的出力のため素の img を使う。next/image の最適化は使わない。 */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/apps/${other.slug}/${other.icon}`} alt="" width={44} height={44} loading="lazy" />

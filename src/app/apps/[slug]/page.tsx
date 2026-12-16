@@ -12,12 +12,14 @@ import { FlowerPage } from "@/components/FlowerPage";
 import { SpecimenSticker } from "@/components/SpecimenSticker";
 import { appTone } from "@/lib/app-tone";
 import { statusLabel } from "@/lib/labels";
+import { hasOwnPage } from "@/lib/app-href";
 import { i18n } from "@/lib/site-data";
 import "@/styles/app-page.css";
 import "@/styles/app-frame.css";
 
 export function generateStaticParams() {
-  return apps.map((app) => ({ slug: app.slug }));
+  // 自分のサイトを持つアプリ（NotchCat）のページは作らない。古い URL は public/_redirects が送る。
+  return apps.filter(hasOwnPage).map((app) => ({ slug: app.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function AppPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const app = getApp(slug);
-  if (!app) notFound();
+  if (!app || !hasOwnPage(app)) notFound();
 
   // 明るい専用配色のページは、保存した dark でも枠を light の値のままにする。
   const light = ["caflog", "sublog", "pay-cycle", "flower"].includes(app.slug);

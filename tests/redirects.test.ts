@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { apps } from "@/data/registry";
+import { hasOwnPage } from "@/lib/app-href";
 import keptUrls from "../config/kept-urls.json" with { type: "json" };
 
 /** Cloudflare Pages の `_redirects`。`#` で始まる行は注釈。 */
@@ -51,7 +52,7 @@ describe("転送（public/_redirects）", () => {
   });
 
   it("一度公開した URL、アプリのページ、公開ファイルを転送の元にしない（Pages は転送を先に行う）", () => {
-    const pages = [...keptUrls.paths, ...apps.map((app) => `/apps/${app.slug}/`), ...publicFiles()];
+    const pages = [...keptUrls.paths, ...apps.filter(hasOwnPage).map((app) => `/apps/${app.slug}/`), ...publicFiles()];
     for (const [source] of readRules()) {
       expect(pages.filter((pathname) => covers(source!, pathname)), source).toEqual([]);
     }

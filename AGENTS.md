@@ -94,7 +94,7 @@ tests/                    Vitest / Playwright
 `src/data/registry.ts` がアプリカタログの唯一の真実です。`src/data/schema.ts` の zod スキーマでビルド時に検証され、違反があればビルドが失敗します。
 
 - `slug` は lowercase kebab-case。`public/apps/<slug>/` と一致させる
-- `platforms` は**配列**。`iOS` / `iPadOS` / `macOS` / `watchOS` / `visionOS` / `Web` / `CLI` から 1 つ以上
+- `platforms` は**配列**。`iOS` / `iPadOS` / `macOS` / `watchOS` / `visionOS` / `Windows` / `Web` / `CLI` から 1 つ以上
 - `status` は `alpha` / `beta` / `release` / `archived`
 - `features` は `{ icon, title, description }` を 1 件以上持ち、同じアプリ内で `title` を重複させない
 - App Store 未公開なら `appStoreUrl` を `null` にする
