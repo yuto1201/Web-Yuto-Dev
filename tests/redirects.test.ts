@@ -13,9 +13,17 @@ function readRules() {
     .map((line) => line.split(/\s+/u));
 }
 
-/** `*` は残りをすべて受ける。それ以外は完全一致。 */
+/**
+ * Pages の転送の元が、そのパスを受けるか。`*` は残りすべて、`:name` は次の `/` まで。
+ * 末尾の `/` は有無を問わず、重なりを広めに見る。
+ */
 function covers(source: string, pathname: string) {
-  return source.endsWith("*") ? pathname.startsWith(source.slice(0, -1)) : pathname === source;
+  const body = source
+    .replace(/\/$/u, "")
+    .split(/(\*|:[A-Za-z]\w*)/u)
+    .map((part) => (part === "*" ? ".*" : part.startsWith(":") ? "[^/]+" : part.replace(/[.+?^${}()|[\]\\]/gu, "\\$&")))
+    .join("");
+  return new RegExp(`^${body}/?$`, "u").test(pathname);
 }
 
 function publicFiles(directory = "public"): string[] {
@@ -31,6 +39,15 @@ describe("転送（public/_redirects）", () => {
       ["/apps/notch-cat", "https://notchcat.yutodev.com/", "301"],
       ["/apps/notch-cat/", "https://notchcat.yutodev.com/", "301"],
     ]);
+  });
+
+  it("重なりの判定は、`*`・`:name`・末尾の `/` の有無を扱う", () => {
+    expect(covers("/apps/:slug/", "/apps/caflog/")).toBe(true);
+    expect(covers("/apps/*/privacy/", "/apps/caflog/privacy/")).toBe(true);
+    expect(covers("/apps/caflog", "/apps/caflog/")).toBe(true);
+    expect(covers("/apps/notch-cat/*", "/apps/notch-cat/icon.png")).toBe(true);
+    expect(covers("/apps/notch-cat/", "/apps/notch-cat/icon.png")).toBe(false);
+    expect(covers("/apps/notch-cat/", "/apps/notch-catalog/")).toBe(false);
   });
 
   it("一度公開した URL、アプリのページ、公開ファイルを転送の元にしない（Pages は転送を先に行う）", () => {
