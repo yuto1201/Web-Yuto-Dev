@@ -1,0 +1,5 @@
+# NotchCat は 2026-12-02 から自分のサイト notchcat.yutodev.com にある。
+# 0.11.1 までのアプリの「Website」は、まだ /apps/notch-cat/ を開く。転送するのはこのページだけで、下のファイル（アイコンなど）は残す。
+# Pages は、ファイルがあってもこの転送を先に行う。一度公開した URL（config/kept-urls.json）を転送の元にしない。
+/apps/notch-cat https://notchcat.yutodev.com/ 301
+/apps/notch-cat/ https://notchcat.yutodev.com/ 301

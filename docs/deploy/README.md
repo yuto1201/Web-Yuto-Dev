@@ -12,6 +12,7 @@
 | 本番ブランチ | `main`（自動本番デプロイ有効） |
 | プレビュー | PR ブランチの Pages preview deployment |
 | ビルド | `npm run build`、出力ディレクトリ `out` |
+| 転送 | `public/_redirects`（Pages の転送。ファイルより先に働く）。NotchCat の `/apps/notch-cat/` を `https://notchcat.yutodev.com/` へ 301 |
 | Node | `.node-version` の `24.20.0`（Pages の build image v3） |
 
 Next.js は `output: "export"` で静的ファイルを生成する。Pages Functions、DB、認証は使わない。Cloudflare の build image は `.node-version` を読み、Node のバージョンを切り替える。`engines` は互換 major 範囲、ローカルと CI は `policy` で Node/npm の完全一致を検査する。
