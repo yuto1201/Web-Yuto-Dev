@@ -4,7 +4,7 @@ import { z } from "zod";
  * 掲載対象のプラットフォーム。
  * iOS 限定だった旧 registry.js から拡張し、Xcode 製以外のアプリも扱えるようにする。
  */
-export const PLATFORMS = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS", "Web", "CLI"] as const;
+export const PLATFORMS = ["iOS", "iPadOS", "macOS", "watchOS", "visionOS", "Windows", "Web", "CLI"] as const;
 export const platformSchema = z.enum(PLATFORMS);
 export type Platform = (typeof PLATFORMS)[number];
 
@@ -84,6 +84,11 @@ export const appSchema = z.object({
   appStoreUrl: z.url().nullable(),
   /** 外部サイトで公開しているアプリ用。App Store 以外の導線。 */
   siteUrl: z.url().nullable().default(null),
+  /**
+   * 自分のサイトに紹介ページを持つアプリ用。一覧の行・シール・ほかのアプリのカードはここへつなぎ、
+   * yutodev.com には個別ページと法務を作らない（法務もそのサイトにある）。
+   */
+  homeUrl: z.url().nullable().default(null),
 });
 
 export type App = z.infer<typeof appSchema>;

@@ -2,11 +2,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { apps } from "../src/data/registry";
 import { APP_PAGE_TONE, appPageTone, appTone } from "../src/lib/app-tone";
+import { hasOwnPage } from "../src/lib/app-href";
 
 describe("app page tone", () => {
-  it("掲載アプリはすべて色味を持つ", () => {
-    expect(apps.map((app) => app.slug).sort()).toEqual(Object.keys(APP_PAGE_TONE).sort());
-    for (const app of apps) expect(appPageTone(app.slug)?.tone).toBe(appTone(app.slug));
+  it("個別ページを持つ掲載アプリはすべて色味を持つ（自分のサイトを持つアプリは持たない）", () => {
+    const paged = apps.filter(hasOwnPage);
+    expect(paged.map((app) => app.slug).sort()).toEqual(Object.keys(APP_PAGE_TONE).sort());
+    for (const app of paged) expect(appPageTone(app.slug)?.tone).toBe(appTone(app.slug));
   });
 
   it("未知の slug には色味を付けない", () => {

@@ -3,7 +3,7 @@
 ステータス: 確定
 最終更新日: 2026-09-30
 
-`src/app/apps/[slug]/page.tsx` が registry から `/apps/<slug>/` を静的生成する。共通ページを HTML としてコピーしない。CafLog・SubLog・PayCycle はそれぞれ専用コンポーネントとスコープした CSS を使い、アプリの情報は引き続き同じ registry から渡す。
+`src/app/apps/[slug]/page.tsx` が registry から `/apps/<slug>/` を静的生成する。自分のサイトに紹介ページを持つアプリ（registry の `homeUrl`。今は NotchCat の `https://notchcat.yutodev.com/`）は、ここに個別ページと法務を作らず、一覧の行・シール・「ほかのアプリ」のカードから `homeUrl` へつなぐ（行き先は `src/lib/app-href.ts`）。古い `/apps/notch-cat/` は `public/_redirects` が送る（AC-8）。共通ページを HTML としてコピーしない。CafLog・SubLog・PayCycle はそれぞれ専用コンポーネントとスコープした CSS を使い、アプリの情報は引き続き同じ registry から渡す。
 
 ## 共通の紙面（現在は Dev-Tools の詳細と各アプリの法務）
 
