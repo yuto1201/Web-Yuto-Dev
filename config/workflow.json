@@ -6,7 +6,7 @@
   "highRiskPaths": [
     "AGENTS.md", "CLAUDE.md", ".github/", ".codex/", ".claude/",
     "config/", "tools/", "specs/", "docs/workflow.md", "docs/verification.md",
-    "docs/agent-contracts/", "docs/deploy/", "next.config.mjs", "public/_headers",
+    "docs/agent-contracts/", "docs/deploy/", "next.config.mjs", "public/_headers", "public/_redirects",
     "package.json", "package-lock.json", ".node-version", ".python-version", ".npmrc"
   ],
   "review": {

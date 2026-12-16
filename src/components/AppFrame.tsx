@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { App } from "@/data/schema";
 import { apps } from "@/data/registry";
 import { appLinks, showsStoreFacts } from "@/lib/app-links";
+import { appHref } from "@/lib/app-href";
 import { AppFrameStrip, AppFrameView } from "@/components/AppFrameClient";
 
 /** 法務・サポートのページの先頭の帯。枠の色の変数を持つ .app-frame で包む（保存テーマに従い、light 固定にはしない）。 */
@@ -23,7 +24,7 @@ export function AppFrame({ app, light, children }: { app: App; light: boolean; c
       storeFacts={showsStoreFacts(app)}
       others={apps
         .filter((other) => other.slug !== app.slug)
-        .map(({ slug, name, tagline, accent, icon }) => ({ slug, name, tagline, accent, icon }))}
+        .map((other) => ({ slug: other.slug, name: other.name, tagline: other.tagline, accent: other.accent, icon: other.icon, href: appHref(other) }))}
     >
       {children}
     </AppFrameView>

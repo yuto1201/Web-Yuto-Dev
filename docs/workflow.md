@@ -22,6 +22,7 @@
   1. `dev` の今の Head から `release/<YYYY-MM-DD>` を切って push し、`main` への PR を作る。`dev` 自体を PR の元にしない。マージ後のブランチの自動削除（リポジトリの設定）で `dev` が消えるため。リリース用のブランチには、コミットを足さない（GitHub の「Update branch」も使わない）。
   2. PR に、含まれる作業の PR とそのレビューの記録、`Closes #N` で閉じる Issue を並べる。一覧は差分から作る（squash のため、過去のリリースのコミットも PR のコミット一覧に残る）。作業の PR 以外の変更がないことを差分で確かめ、`npm run verify`、CI、プレビューの表示を確認する。所有者は、ここで各 PR のレビューの実出力を照合する。
   3. ユーザーの承認は、PR の Head の SHA を示して得る。`gh pr merge <PR> --squash --match-head-commit <SHA>` に、題と本文（`--subject`、`--body`）を明示してマージする。承認の後に `dev` に入った作業は、このリリースに含まれない。
+- `main` に `dev` を通さない変更が入ってしまったとき（2026-12-16 の #187、#189 など）は、`dev` から切ったブランチに `main` を通常のマージで取り込み、PR を `dev` に出して、マージコミットでマージする（squash しない）。`-s ours` は使わない（`main` にしかない中身を落とすため）。
 - リリースの後: `git fetch` してから、`main` の中身がリリースの Head と同じこと（`git diff <SHA> origin/main` が空）と、リリースの Head が `dev` に含まれること（`git merge-base --is-ancestor <SHA> origin/dev`）を確かめ、`dev` で `git merge -s ours origin/main` をして push し、2 つの履歴をつなぐ。`dev` の中身は変わらない（`main` の中身はすべて `dev` から来ているため）。`dev` へ直接 push するのはこのときだけ。
 
 ## レビュー証拠

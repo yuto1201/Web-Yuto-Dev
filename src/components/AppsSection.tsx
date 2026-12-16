@@ -5,6 +5,7 @@ import type { App } from "@/data/schema";
 import { apps } from "@/data/registry";
 import { useSiteState } from "@/lib/state";
 import { statusLabel } from "@/lib/labels";
+import { appHref } from "@/lib/app-href";
 import { useActivate } from "@/lib/activate";
 
 /**
@@ -34,7 +35,7 @@ export function AppsSection() {
           <li key={app.slug}>
             <Link
               className={`app-row${app.slug === activeSlug ? " is-linked" : ""}`}
-              href={`/apps/${app.slug}/`}
+              href={appHref(app)}
               // 窓の色はアプリ自身の accent。器（カードの地・枠）は全アプリ共通にする。
               style={{ "--app-color": app.accent } as React.CSSProperties}
               onMouseEnter={() => onActivate(app.slug, "hover")}
