@@ -9,6 +9,7 @@ import { appPageTone } from "../../src/lib/app-tone";
 import { statusLabel } from "../../src/lib/labels";
 import { i18n, posts } from "../../src/lib/site-data";
 import keptUrls from "../../config/kept-urls.json" with { type: "json" };
+import { appHref, hasOwnPage } from "../../src/lib/app-href";
 
 test("AdMob の公開 seller ファイルを正しい形式で配信する", async ({ request }) => {
   const response = await request.get("/app-ads.txt");
@@ -404,7 +405,7 @@ test("作品カードは実画面と掲載情報を持ち、検索・フィル�
   // 掲載中の全アプリを、実画面・名前・説明・年が揃ったリンクとして紹介する。
   for (const app of apps) {
     const row = rows.filter({ has: page.getByText(app.name, { exact: true }) });
-    await expect(row).toHaveAttribute("href", `/apps/${app.slug}/`);
+    await expect(row).toHaveAttribute("href", appHref(app));
     await expect(row.locator(".app-row-tagline")).toHaveText(app.tagline);
     await expect(row.locator(".app-row-year")).toHaveText(String(app.year));
     const preview = row.locator(".app-row-visual .app-preview-phone img");
@@ -1162,8 +1163,8 @@ test("reduced-motion ではシールも呼吸しない", async ({ page }) => {
   expect(transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)").toBe(true);
 });
 
-// SimplePomo と Flower は専用の spec が詳細・法務・往復を確かめる。
-for (const app of apps.filter(({ slug }) => !["simple-pomo", "flower"].includes(slug))) {
+// SimplePomo と Flower は専用の spec が詳細・法務・往復を確かめる。自分のサイトを持つアプリ（NotchCat）は個別ページが無い。
+for (const app of apps.filter(hasOwnPage).filter(({ slug }) => !["simple-pomo", "flower"].includes(slug))) {
   test(`${app.slug}: 詳細とプライバシーの直接ロード、往復、画像、runtime エラー`, async ({ page, request }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -1751,7 +1752,7 @@ test("PayCycle は保存した dark と en を維持し、privacy と terms と�
   }
 });
 
-for (const app of apps) {
+for (const app of apps.filter(hasOwnPage)) {
   test(`${app.slug}: 共通の枠（帯・このアプリについて・ほかのアプリ）と重なるリンクの整理`, async ({ page }) => {
     await page.goto(`/apps/${app.slug}/`);
     const frame = page.locator(".app-frame");
@@ -1764,11 +1765,37 @@ for (const app of apps) {
     await expect(about.locator(`a[href="${Object.hasOwn(supportDocuments, app.slug) ? `/apps/${app.slug}/support/` : "/apps/#contact"}"]`)).toHaveCount(1);
     await expect(about.locator(`a[href="/apps/${app.slug}/privacy/"]`)).toHaveCount(1);
     await expect(frame.locator(".app-frame-others a")).toHaveCount(apps.length - 1);
+    for (const other of apps.filter(({ slug }) => slug !== app.slug)) {
+      await expect(frame.locator(".app-frame-others a", { hasText: other.name })).toHaveAttribute("href", appHref(other));
+    }
     // 重なるリンクが残っていない: 「AppLibrary」へのリンクはページ全体で帯の 1 つだけ。
     await expect(page.locator('a[href="/apps/"]', { hasText: "AppLibrary" })).toHaveCount(1);
     await expect(page.locator("nav[aria-label$='関連リンク']")).toHaveCount(0);
   });
 }
+
+test("NotchCat は一覧の行・シール・ほかのアプリのカードから自分のサイトへ移り、ここに個別ページは無い（Issue #188）", async ({ page, request }) => {
+  const home = "https://notchcat.yutodev.com/";
+  // 外のサイトには出ず、着いたことだけ確かめる。
+  await page.route(`${home}**`, (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<!doctype html><title>NotchCat</title>" }));
+
+  expect((await request.get("/apps/notch-cat/")).status()).toBe(404);
+  expect((await request.get("/apps/notch-cat/icon.png")).status()).toBe(200);
+
+  await page.goto("/apps/");
+  const row = page.locator(".app-row").filter({ has: page.getByText("NotchCat", { exact: true }) });
+  await expect(row).toHaveAttribute("href", home);
+  const sticker = page.locator('.sticker-slot[data-key="notch-cat"] .sticker');
+  await expect(sticker).toHaveAttribute("href", home);
+  await expect(sticker).toHaveAttribute("aria-label", "NotchCat");
+  await raiseSticker(sticker);
+  await sticker.scrollIntoViewIfNeeded();
+  await sticker.click();
+  await expect(page).toHaveURL(home);
+
+  await page.goto("/apps/sublog/");
+  await expect(page.locator(".app-frame-others a", { hasText: "NotchCat" })).toHaveAttribute("href", home);
+});
 
 test("共通の枠は英語に切り替えると見出しも英語になる", async ({ page }) => {
   await page.goto("/apps/dev-tools/");

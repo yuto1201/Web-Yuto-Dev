@@ -94,10 +94,11 @@ tests/                    Vitest / Playwright
 `src/data/registry.ts` がアプリカタログの唯一の真実です。`src/data/schema.ts` の zod スキーマでビルド時に検証され、違反があればビルドが失敗します。
 
 - `slug` は lowercase kebab-case。`public/apps/<slug>/` と一致させる
-- `platforms` は**配列**。`iOS` / `iPadOS` / `macOS` / `watchOS` / `visionOS` / `Web` / `CLI` から 1 つ以上
+- `platforms` は**配列**。`iOS` / `iPadOS` / `macOS` / `watchOS` / `visionOS` / `Windows` / `Web` / `CLI` から 1 つ以上
 - `status` は `alpha` / `beta` / `release` / `archived`
 - `features` は `{ icon, title, description }` を 1 件以上持ち、同じアプリ内で `title` を重複させない
 - App Store 未公開なら `appStoreUrl` を `null` にする
+- 自分のサイトに紹介ページを持つアプリ（NotchCat）は `homeUrl` にその URL を書く。一覧の行・シール・「ほかのアプリ」のカードはそこへつなぎ、ここには個別ページ・法務・色味（`app-tone`）を作らない
 - フィルタ UI は持たない。掲載アプリが 10 件を超えたら再検討する
 
 ## 新規アプリ追加手順
@@ -105,10 +106,10 @@ tests/                    Vitest / Playwright
 1. `public/apps/<slug>/icon.png` を置く（正方形、128x128 以上）
 2. `public/apps/<slug>/screenshots/1.png` 以降を置く（縦長、3〜5 枚推奨）
 3. `src/data/registry.ts` の配列へ 1 件追加する。`features` にアイコン・見出し・説明を 1 件以上設定し、`screenshots` に各画面の実ファイル名（`file`）と、実際の画像を見て書いた写っている画面の名前と主な内容を書いた日本語の説明（`alt`。80 字程度まで）を並べる。`stickerNote`（日本語 1〜24 字）と `accent`（アプリの色。カードの窓・シール・板の色になり、registry のテストが色を固定している）も必須。
-4. `src/lib/app-tone.ts` に詳細ページの wash / ink / darkInk を足し、`src/styles/app-page.css` の同じ `data-tone` へ同じ hex を書く。法務ページには付けない。未登録だとテストが落ちる
-5. `src/lib/sticker-desk.ts` の `APP_DESK` へ形（`shape`）と役割（`anchor`）を足し、`src/styles/standard.css` に `.sticker-slot[data-key="<slug>"]` の初期位置を書く。規則が無いと右下の山へ落ちる
+4. （`homeUrl` のアプリは不要）`src/lib/app-tone.ts` に詳細ページの wash / ink / darkInk を足し、`src/styles/app-page.css` の同じ `data-tone` へ同じ hex を書く。法務ページには付けない。未登録だとテストが落ちる
+5. `src/lib/sticker-desk.ts` の `APP_DESK` へ形（`shape`）と役割（`anchor`）を足し、`src/styles/standard.css` に `.sticker-slot[data-key="<slug>"]` の初期位置を、`src/styles/studio.css` に机が整ったあと（`data-desk="ready"`）の位置を書く。規則が無いと右下の山へ落ちる
    アプリの専用配色が明るい面なら、保存テーマが dark でも枠を light のままにするため、`src/app/apps/[slug]/page.tsx` の light-frame の slug 一覧へ足すか決める。
-6. `src/data/privacy/<slug>.ts` を作り、`src/data/privacy/registry.ts` へ同じ slug で登録する
+6. （`homeUrl` のアプリは不要。法務はそのサイトにある）`src/data/privacy/<slug>.ts` を作り、`src/data/privacy/registry.ts` へ同じ slug で登録する
 7. `tools/requirements-ogp.txt` の hash 検証済み固定依存を `.venv-ogp` へ導入し、`tools/generate-ogp.py` の `APPS` を更新して `npm run generate:ogp` で共通 OGP 画像を再生成する
 8. 鉛筆メモに新しい漢字を足したら `src/fonts/klee-desk-glyphs.txt` を更新し、Klee One の woff2 を作り直す
 9. `npm run verify` を通す（詳細ページが持つ privacy リンクの実在も確認）
