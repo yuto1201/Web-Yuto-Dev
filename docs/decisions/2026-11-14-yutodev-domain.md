@@ -1,7 +1,7 @@
 # サイトを yutodev.com へ移し、このリポジトリを yutodev.com のサイトにする
 
-ステータス: 採択
-最終更新日: 2026-11-14
+ステータス: 採択（URL の形の一部は [2026-12-16 の決定](2026-12-16-portfolio-portal.md) で置き換え）
+最終更新日: 2026-12-16
 関連: [設計: サイトを yutodev.com へ移す](../superpowers/specs/2026-11-14-yutodev-domain-move-design.md)、Issue #143、Issue #145、[デプロイ](../deploy/README.md)
 
 ---
