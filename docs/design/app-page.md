@@ -3,7 +3,7 @@
 ステータス: 確定
 最終更新日: 2026-09-30
 
-`src/app/apps/[slug]/page.tsx` が registry から `/apps/<slug>/` を静的生成する。共通ページを HTML としてコピーしない。CafLog・SubLog・PayCycle はそれぞれ専用コンポーネントとスコープした CSS を使い、アプリの情報は引き続き同じ registry から渡す。
+`src/app/apps/[slug]/page.tsx` が registry から `/apps/<slug>/` を静的生成する。自分のサイトに紹介ページを持つアプリ（registry の `homeUrl`。今は NotchCat の `https://notchcat.yutodev.com/`）は、ここに個別ページと法務を作らず、一覧の行・シール・「ほかのアプリ」のカードから `homeUrl` へつなぐ（行き先は `src/lib/app-href.ts`）。古い `/apps/notch-cat/` は `public/_redirects` が送る（AC-8）。共通ページを HTML としてコピーしない。CafLog・SubLog・PayCycle はそれぞれ専用コンポーネントとスコープした CSS を使い、アプリの情報は引き続き同じ registry から渡す。
 
 ## 共通の紙面（現在は Dev-Tools の詳細と各アプリの法務）
 
@@ -72,7 +72,7 @@ Issue #92 のユーザー依頼により、法務 3 ページと合わせて紹�
 
 ## NotchCat のページ（独立したリポジトリへ移した）
 
-Issue #168 で `/apps/notch-cat/` に作った NotchCat のホームページは、2026-12-02 にユーザーの判断で独立したリポジトリ `yuto1201/Web-Notch-Cat` へ移した（ページは `dev` の `36257ea` で入った `6efd330` の状態のまま、`b486e18` まで変わっていない）。公開先は notchcat.yutodev.com の予定。このリポジトリからはページ・デモ・テストを消した。アプリの一覧に載せるときは Dev-Tools と同じ形にする。このサイトに `/apps/notch-cat/` の詳細ページを置き、`siteUrl` で新しいサイトへ案内し、プライバシーポリシーの本文も要る（`tests/registry.test.ts`）。そのときは `/apps/notch-cat/` と `/apps/notch-cat/privacy/` がこのサイトのページに戻るので、`main` に出したら `config/kept-urls.json` に足す。registry の `platforms` に Windows が無いことも、そのとき決める。
+Issue #168 で `/apps/notch-cat/` に作った NotchCat のホームページは、2026-12-02 にユーザーの判断で独立したリポジトリ `yuto1201/Web-Notch-Cat` へ移し、`https://notchcat.yutodev.com/` で公開している。このリポジトリには、NotchCat の個別ページ・法務・色味（`app-tone`）を置かない。アプリの一覧では `homeUrl` の形（このページの冒頭）でつなぎ、古い `/apps/notch-cat/` は `public/_redirects` で転送する（`specs/acceptance.md` の AC-8）。転送する URL なので、`config/kept-urls.json` には足さない。
 
 ## 共通の境界と公開情報
 

@@ -6,6 +6,7 @@ import { privacyDocuments } from "@/data/privacy/registry";
 import { supportDocuments } from "@/data/support/registry";
 import { termsDocuments } from "@/data/terms/registry";
 import { appSchema } from "@/data/schema";
+import { appHref, hasOwnPage } from "@/lib/app-href";
 import { posts } from "@/lib/site-data";
 
 describe("アプリの更新", () => {
@@ -174,13 +175,14 @@ describe("apps registry", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("全掲載アプリに同じ slug のプライバシー本文がある", () => {
-    expect(Object.keys(privacyDocuments).sort()).toEqual(apps.map((app) => app.slug).sort());
-    for (const app of apps) expect(privacyDocuments[app.slug]).toContain("プライバシーポリシー");
+  it("個別ページを持つ全掲載アプリに同じ slug のプライバシー本文がある（自分のサイトを持つアプリの法務はそのサイトにある）", () => {
+    const paged = apps.filter(hasOwnPage);
+    expect(Object.keys(privacyDocuments).sort()).toEqual(paged.map((app) => app.slug).sort());
+    for (const app of paged) expect(privacyDocuments[app.slug]).toContain("プライバシーポリシー");
   });
 
   it("公開するプライバシー本文に仮文言や架空の連絡先がない", () => {
-    for (const app of apps) {
+    for (const app of apps.filter(hasOwnPage)) {
       const document = privacyDocuments[app.slug]!;
       expect(document).toContain("お問い合わせ");
       expect(document).not.toMatch(/example\.(?:com|org)|TODO|FIXME|雛形|⚠️|記入してください/u);
@@ -290,15 +292,33 @@ describe("apps registry", () => {
     expect(image.readUInt32BE(20)).toBe(630);
   });
 
+  it("NotchCat は自分のサイトへつなぎ、ここには個別ページを作らない（Issue #188）", () => {
+    const notchCat = getApp("notch-cat")!;
+    expect(notchCat).toMatchObject({
+      name: "NotchCat", platforms: ["macOS", "Windows"], status: "beta", releaseDate: "2026-11-30",
+      price: "無料", screenshots: [], appStoreUrl: null, siteUrl: null, homeUrl: "https://notchcat.yutodev.com/",
+    });
+    expect(hasOwnPage(notchCat)).toBe(false);
+    expect(appHref(notchCat)).toBe("https://notchcat.yutodev.com/");
+    for (const app of apps.filter((app) => app.slug !== "notch-cat")) {
+      expect(hasOwnPage(app), app.slug).toBe(true);
+      expect(appHref(app)).toBe(`/apps/${app.slug}/`);
+    }
+    // 対応ツールは NotchCat のサイトと同じ 4 つ。Grok だけ・Cursor の名前では書かない。
+    const text = [notchCat.description, ...notchCat.features.map((feature) => feature.description)].join("\n");
+    expect(text).toContain("Grok Build");
+    expect(text).not.toMatch(/Cursor|Dynamic Island|オープンソース|MIT|ノッチの横/u);
+  });
+
   it("getApp は slug で引ける / 無い slug は undefined", () => {
     expect(getApp("sublog")?.name).toBe("SubLog");
     expect(getApp("does-not-exist")).toBeUndefined();
   });
 
-  it("アプリの色は設計の 6 色で、互いに違う", () => {
+  it("アプリの色は設計の 7 色で、互いに違う", () => {
     const expected: Record<string, string> = {
       sublog: "#1f86f5", caflog: "#ff7da0", "dev-tools": "#2a9d8f",
-      "pay-cycle": "#ee3b2f", "simple-pomo": "#fd8b21", flower: "#b0123a",
+      "pay-cycle": "#ee3b2f", "simple-pomo": "#fd8b21", flower: "#b0123a", "notch-cat": "#1b1f27",
     };
     expect(Object.fromEntries(apps.map((a) => [a.slug, a.accent.toLowerCase()]))).toEqual(expected);
     expect(new Set(apps.map((a) => a.accent.toLowerCase())).size).toBe(apps.length);

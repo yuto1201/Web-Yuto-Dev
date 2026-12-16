@@ -30,6 +30,7 @@ const APP_DESK: Record<string, Pick<DeskAppItem, "shape" | "anchor">> = {
   caflog: { shape: "circle", anchor: "hero" },
   "dev-tools": { shape: "squircle", anchor: "hero" },
   "pay-cycle": { shape: "round-lg", anchor: "hero" },
+  "notch-cat": { shape: "round-lg", anchor: "hero" },
 };
 
 const WORDS: DeskWordItem[] = [

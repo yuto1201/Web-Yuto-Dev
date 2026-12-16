@@ -9,5 +9,6 @@ ID と検証ファイルの対応は [config/acceptance.json](../config/acceptan
 - AC-5: ローカル配信は `out/` に限定し、未知のページは 404、外部ファイルへのパス逸脱は拒否する。
 - AC-6: Cloudflare Pages 用の `_headers` は現行 CSP とセキュリティヘッダを維持し、immutable キャッシュをハッシュ付き資産だけに適用する。
 - AC-7: 一度公開した URL（`config/kept-urls.json`）は、ビルドの出力からすべて 200 で返る。`app.yutodev.com` からの転送先もこの一覧のパスに限る。
+- AC-8: ほかのサイトへ移ったページの古い URL は、`public/_redirects` で移った先へ 301 で送る（今は NotchCat の `/apps/notch-cat/` → `https://notchcat.yutodev.com/`）。Pages はファイルがあっても転送を先に行うため、一度公開した URL、アプリのページ、公開ファイルを転送の元にしない。
 
 ビルドやテストの成功は、法務本文の確認、公開先の稼働、DNS の状態、レビュー担当者の身元を証明しない。

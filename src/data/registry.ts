@@ -306,6 +306,25 @@ const entries = [
     price: "無料・一部の花は買い切りのアプリ内課金", version: "1.0（準備中）", screenshots: [],
     appStoreUrl: null, siteUrl: null,
   },
+  {
+    // 紹介ページ・法務・ダウンロードは NotchCat のサイトにあり、ここには作らない（homeUrl）。
+    // 事実は NotchCat のサイト（yuto1201/Web-Notch-Cat）と yuto1201/Release-NotchCat の v0.11.1（2026-12-15）による。
+    // 公開日は最初の公開ベータ 0.9.0。版は個別ページが無いので画面には出ない。
+    slug: "notch-cat", name: "NotchCat",
+    tagline: "AI エージェントを、ひと目で。", stickerNote: "ねこが、みはってる",
+    platforms: ["macOS", "Windows"], status: "beta", releaseDate: "2026-11-30", year: 2026,
+    icon: "icon.png", iconGlyph: "猫", color: "#FFFFFF", accent: "#1b1f27", featured: false,
+    category: "開発ツール",
+    description: "Claude Code・Codex などの AI エージェントのセッションを、画面の上のアイランドにまとめて見せる macOS / Windows のアプリ。許可や質問にも、その場で返事できます。無料で、登録はいりません。現在は公開ベータです。",
+    features: [
+      { icon: "◉", title: "ぜんぶ見渡せる", description: "Claude Code・Codex・Gemini（Antigravity）・Grok Build のセッションを 1 つのアイランドに並べ、返事待ちをいちばん上に出します。" },
+      { icon: "✓", title: "その場で返事できる", description: "Claude Code と Codex の許可の依頼と質問に、アイランドから答えられます。押すまで、何も許可しません。" },
+      { icon: "◔", title: "あとどれくらい使える？", description: "使用上限の残りを見せ、少なくなったら知らせます。" },
+      { icon: "☺", title: "顔を見れば様子が分かる", description: "セッションごとに違う子がつきます。" },
+    ],
+    price: "無料", version: "0.11.1（β）", screenshots: [],
+    appStoreUrl: null, siteUrl: null, homeUrl: "https://notchcat.yutodev.com/",
+  },
 ] satisfies unknown[];
 
 /** ビルド時に検証する。スキーマ違反があれば build が失敗する。 */
