@@ -21,7 +21,9 @@ export const projectSchema = z.strictObject({
 
 export const workflowSchema = z.strictObject({
   schemaVersion: z.literal(1),
-  baseBranch: z.literal("main"),
+  // 作業の PR の行き先は dev、本番に出すのは dev → main のリリース（#178）
+  baseBranch: z.literal("dev"),
+  releaseBranch: z.literal("main"),
   branchPrefixes: z.array(z.enum(["codex", "claude"])).min(1),
   highRiskPaths: z.array(repositoryPath).min(1),
   review: z.strictObject({

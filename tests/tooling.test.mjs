@@ -117,7 +117,7 @@ describe("development checks", () => {
   });
   it("rejects duplicate required workflow checks", () => {
     const workflow = {
-      schemaVersion: 1, baseBranch: "main", branchPrefixes: ["codex"], highRiskPaths: ["tools/"],
+      schemaVersion: 1, baseBranch: "dev", releaseBranch: "main", branchPrefixes: ["codex"], highRiskPaths: ["tools/"],
       review: { normal: "independent-opposite-family", high: ["openai", "anthropic"], bindToHead: true, enforcement: "owner-reviewed" },
       requiredChecks: ["Repository checks", "Repository checks"],
     };

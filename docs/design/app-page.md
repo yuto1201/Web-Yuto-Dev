@@ -70,6 +70,10 @@ Issue #92 のユーザー依頼により、法務 3 ページと合わせて紹�
 - 配色: 雲のような淡い地色 `#f4f7fc`、文字は起動画面の紺 `#18213d`、補助の青 `#1f4e8c`、課金の印は深紅 `#b0123a`。見出しは明朝。保存した light / dark によらず専用配色と `color-scheme: light` を保ち、法務ページへ戻ると保存テーマが適用される。
 - 素材: 実アイコンと図鑑の花の画像（出典は公開記録）。スクリーンショットは公開用のものが無いため置かない。価格は App Store Connect への登録前のため書かない。
 
+## NotchCat のページ（独立したリポジトリへ移した）
+
+Issue #168 で `/apps/notch-cat/` に作った NotchCat のホームページは、2026-12-02 にユーザーの判断で独立したリポジトリ `yuto1201/Web-Notch-Cat` へ移し、`https://notchcat.yutodev.com/` で公開している。このリポジトリには、NotchCat の個別ページ・法務・色味（`app-tone`）を置かない。アプリの一覧では `homeUrl` の形（このページの冒頭）でつなぎ、古い `/apps/notch-cat/` は `public/_redirects` で転送する（`specs/acceptance.md` の AC-8）。転送する URL なので、`config/kept-urls.json` には足さない。
+
 ## 共通の境界と公開情報
 
 共通 CSS は `src/styles/app-page.css`、基本トークンは `src/styles/tokens.css`。App Router は遷移後も読み込んだ global CSS を保持するため、共通のアプリ詳細と全アプリの privacy / terms は `.app-shell`、CafLog 詳細は `.caflog-site`、SubLog 詳細は `.sublog-site`、PayCycle 詳細は `.paycycle-site`、Flower 詳細は `.flower-site` で包み、各コンポーネント規則をその配下へスコープする。ブラウザ余白とオーバースクロールの色は `body:has(.app-shell)` / `body:has(.caflog-site)` / `body:has(.sublog-site)` / `body:has(.paycycle-site)` / `body:has(.flower-site)` の条件付き指定に限る。`:root` や無条件の `body`、汎用の `.hero` などへアプリ固有の規則を追加しない。`--app-*` / `--glass-*` の既存名を維持する。掲載画像は正方形アイコン（128px 以上）と縦長スクリーンショットを使用する。
