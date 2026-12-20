@@ -1785,9 +1785,12 @@ test("NotchCat は一覧の行・シール・ほかのアプリのカードか�
   await page.goto("/apps/");
   const row = page.locator(".app-row").filter({ has: page.getByText("NotchCat", { exact: true }) });
   await expect(row).toHaveAttribute("href", home);
+  // 1.0.0（安定版）なので、行にもシールにも状態の印を出さない（Issue #198）。
+  await expect(row.locator('[data-kind="status"]')).toHaveCount(0);
   const sticker = page.locator('.sticker-slot[data-key="notch-cat"] .sticker');
   await expect(sticker).toHaveAttribute("href", home);
   await expect(sticker).toHaveAttribute("aria-label", "NotchCat");
+  await expect(sticker.locator(".sticker-stamp")).toHaveCount(0);
   await raiseSticker(sticker);
   await sticker.scrollIntoViewIfNeeded();
   await sticker.click();

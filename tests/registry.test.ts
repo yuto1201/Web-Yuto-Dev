@@ -295,7 +295,7 @@ describe("apps registry", () => {
   it("NotchCat は自分のサイトへつなぎ、ここには個別ページを作らない（Issue #188）", () => {
     const notchCat = getApp("notch-cat")!;
     expect(notchCat).toMatchObject({
-      name: "NotchCat", platforms: ["macOS", "Windows"], status: "beta", releaseDate: "2026-11-30",
+      name: "NotchCat", platforms: ["macOS", "Windows"], status: "release", releaseDate: "2026-11-30", version: "1.0.0",
       price: "無料", screenshots: [], appStoreUrl: null, siteUrl: null, homeUrl: "https://notchcat.yutodev.com/",
     });
     expect(hasOwnPage(notchCat)).toBe(false);
@@ -308,6 +308,8 @@ describe("apps registry", () => {
     const text = [notchCat.description, ...notchCat.features.map((feature) => feature.description)].join("\n");
     expect(text).toContain("Grok Build");
     expect(text).not.toMatch(/Cursor|Dynamic Island|オープンソース|MIT|ノッチの横/u);
+    // 2026-12-17 に 1.0.0（安定版）を公開した（Issue #198）。
+    expect(text).not.toMatch(/ベータ|β/u);
   });
 
   it("getApp は slug で引ける / 無い slug は undefined", () => {
